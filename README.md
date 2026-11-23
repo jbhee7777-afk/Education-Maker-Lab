@@ -1,5 +1,8 @@
 # 크리스마스 활동 키트
 
+> **함께 있는 자료:** [보결 다큐 꾸러미](bogyeol-docu-kit/) · EBS·KBS 공식 다큐 영상 25편 + 학년별 활동지와 교사용 답안 (https://jbhee7777-afk.github.io/Education-Maker-Lab/bogyeol-docu-kit/)
+
+
 초등 저·중·고학년용 크리스마스 수업 자료 모음입니다. `index.html`을 브라우저로 열면 학년군과 종류별로 자료를 고를 수 있습니다.
 
 

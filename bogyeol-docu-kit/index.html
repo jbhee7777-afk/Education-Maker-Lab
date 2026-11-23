@@ -1,0 +1,682 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="EBS·KBS 공식 유튜브 다큐 영상 25편을 학년별 16개 꾸러미로 묶은 보결 수업 활동지와 교사용 답안"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>보결 다큐 꾸러미</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap">
+<style>
+/* Layout: 위에는 학년 탭과 계기 칩, 왼쪽은 다큐 꾸러미 목록(썸네일 묶음), 오른쪽은 종이 활동지(넓은 화면에서 고정). 좁은 화면은 위아래로 쌓임 */
+:root{
+  --bg:#edf1ee;--paper:#ffffff;--ink:#1d2b26;--muted:#5a6a63;--line:#cdd8d2;--chip:#e2e9e5;
+  --accent:#ffd34d;--accent-ink:#4d3c00;
+  --b12:#e0663f;--b34:#1f8a84;--b56:#4a55c9;--pen:#c0392b;--on-sc:#ffffff;
+  --f-display:"Jua","Gowun Dodum",system-ui,sans-serif;
+  --f-body:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-pen:"Nanum Pen Script","Gowun Dodum",cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121a17;--paper:#1b2521;--ink:#e4ece8;--muted:#98aaa2;--line:#33433c;--chip:#26332e;
+  --accent:#ffd34d;--accent-ink:#2a2100;--b12:#ff8a63;--b34:#46c2ba;--b56:#8f97ff;--pen:#ff7a6b;--on-sc:#121a17;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121a17;--paper:#1b2521;--ink:#e4ece8;--muted:#98aaa2;--line:#33433c;--chip:#26332e;
+  --accent:#ffd34d;--accent-ink:#2a2100;--b12:#ff8a63;--b34:#46c2ba;--b56:#8f97ff;--pen:#ff7a6b;--on-sc:#121a17;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
+.wrap{max-width:1420px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.sr{position:absolute;left:-9999px}
+button{font:inherit}
+a{color:inherit}
+
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:52px;height:52px;border-radius:14px;background:var(--ink);flex:none;position:relative;overflow:hidden}
+.logo i{position:absolute;left:9px;top:12px;width:34px;height:24px;border-radius:5px;background:var(--paper)}
+.logo i::after{content:"";position:absolute;left:13px;top:6px;border-left:11px solid var(--b12);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.logo b{position:absolute;left:9px;bottom:8px;width:34px;height:4px;border-radius:2px;background:var(--accent)}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,4vw,36px);margin:0;line-height:1.15;text-wrap:balance}
+.sub{color:var(--muted);margin:2px 0 0;font-size:14px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{display:flex;align-items:baseline;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:13px;color:var(--muted)}
+.stat b{font-family:var(--f-display);font-weight:400;font-size:20px;color:var(--sc,var(--ink));font-variant-numeric:tabular-nums}
+
+.filters{display:grid;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:18px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:7px 16px;cursor:pointer;font-family:var(--f-display);font-size:17px;display:inline-flex;align-items:center;gap:8px}
+.tab .dot{width:10px;height:10px;border-radius:50%;background:var(--sc,var(--ink))}
+.tab[aria-pressed="true"]{background:var(--sc,var(--ink));border-color:var(--sc,var(--ink));color:var(--on-sc)}
+.tab.all[aria-pressed="true"]{color:var(--paper)}
+.tab[aria-pressed="true"] .dot{background:var(--on-sc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.howto{font-size:13px;color:var(--muted);margin:0}
+
+.s12{--sc:var(--b12)}.s34{--sc:var(--b34)}.s56{--sc:var(--b56)}
+main.grid{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:1000px){main.grid{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1001px){.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px);overflow-y:auto;padding:0 6px 12px 0}}
+
+.list{display:flex;flex-direction:column;gap:8px}
+.count{font-size:13px;color:var(--muted);margin:0 0 2px}
+.item{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:10px;border-radius:14px;background:var(--paper);border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--ink);width:100%}
+.item:hover{border-color:var(--sc)}
+.item[aria-pressed="true"]{border-color:var(--sc);box-shadow:inset 0 0 0 1px var(--sc)}
+@media (max-width:480px){.item{grid-template-columns:112px minmax(0,1fr);gap:10px}}
+.thumbs{position:relative;aspect-ratio:16/9;max-width:100%;align-self:start}
+.thumbs img{position:absolute;width:100%;height:100%;object-fit:cover;border-radius:9px;background:var(--chip);border:2px solid var(--paper)}
+.thumbs[data-n="2"] img:nth-child(1){width:86%;height:86%;left:0;top:0}
+.thumbs[data-n="2"] img:nth-child(2){width:86%;height:86%;right:0;bottom:0}
+.thumbs[data-n="3"] img{width:78%;height:78%}
+.thumbs[data-n="3"] img:nth-child(1){left:0;top:0}.thumbs[data-n="3"] img:nth-child(2){left:11%;top:11%}.thumbs[data-n="3"] img:nth-child(3){right:0;bottom:0}
+.thumbs .dur{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.8);color:#fff;font-size:11px;padding:1px 5px;border-radius:4px;font-variant-numeric:tabular-nums;z-index:2}
+.info{min-width:0;display:flex;flex-direction:column;gap:3px}
+.info h3{font-family:var(--f-display);font-weight:400;font-size:18px;margin:0;line-height:1.3}
+.meta{font-size:12px;color:var(--muted)}
+.meta b{color:var(--sc);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.tag{font-size:11.5px;background:var(--chip);border-radius:5px;padding:0 6px}
+.tag.when{background:var(--accent);color:var(--accent-ink)}
+
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.side>*{flex:none}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px}
+.btn{font-size:14px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;line-height:1.2}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
+.btn[disabled]{opacity:.55;cursor:progress}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:none;background:transparent;color:var(--muted);padding:8px 12px;font-size:14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--pen);color:var(--on-sc)}
+.tb-spacer{flex:1}
+.toast{font-size:13px;color:var(--muted);width:100%;padding:0 4px}
+.toast:empty{display:none}
+.toast.ok{color:var(--b34)}.toast.err{color:var(--pen)}
+.btn:focus-visible,.tab:focus-visible,.chip:focus-visible,.item:focus-visible,.seg button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* 활동지 */
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(15,30,25,.45)}
+.sheet .inner{padding:clamp(18px,3.4vw,34px);padding-top:18px}
+.band{background:var(--sc);color:var(--on-sc);padding:18px clamp(18px,3.4vw,34px) 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}
+.band .kick{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:700}
+.band .kick span{background:rgba(255,255,255,.22);border-radius:6px;padding:2px 8px}
+.band .kick span.gr{background:var(--accent);color:var(--accent-ink)}
+.band h2{font-family:var(--f-display);font-weight:400;font-size:clamp(24px,3.4vw,32px);margin:6px 0 0;line-height:1.2;text-wrap:balance}
+.band .q0{margin:4px 0 0;font-size:14px;opacity:.95}
+.namebox{display:grid;grid-template-columns:auto 96px;gap:5px 8px;font-size:12px;background:#fff;color:#1d2b26;border-radius:8px;padding:8px 10px;align-self:end}
+.namebox span:nth-child(even){border-bottom:1px solid #1d2b26;min-height:20px}
+@media (max-width:560px){.band{grid-template-columns:minmax(0,1fr)}.namebox{grid-template-columns:auto minmax(0,1fr)}}
+
+.vids{display:grid;gap:8px;padding-bottom:16px;margin-bottom:18px;border-bottom:2px dashed var(--line)}
+.vid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center}
+.vid img{width:100%;border-radius:7px;display:block;aspect-ratio:16/9;object-fit:cover}
+.vid p{margin:0;font-size:13.5px;line-height:1.45}
+.vid p b{font-family:var(--f-display);font-weight:400;font-size:15px}
+.vid small{color:var(--muted);font-size:11.5px;word-break:break-all}
+.goal{font-size:14px;margin:2px 0 0}
+.goal b{display:inline-block;font-size:11px;letter-spacing:.04em;color:var(--sc);border:1.5px solid var(--sc);border-radius:5px;padding:0 6px;margin-right:6px}
+
+section.q{margin-bottom:24px}
+.stage{display:flex;align-items:center;gap:10px;margin:4px 0 12px;font-family:var(--f-display);font-size:15px;color:var(--sc)}
+.stage::after{content:"";flex:1;border-top:2px solid var(--sc);opacity:.35}
+.q h4{font-family:var(--f-display);font-weight:400;font-size:19px;margin:0 0 10px;display:flex;gap:10px;align-items:flex-start;line-height:1.35}
+.q h4 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--sc);color:var(--on-sc);font-size:15px;flex:none;margin-top:-1px}
+.q h4 .tt{min-width:0}
+.q h4 small{display:block;font-family:var(--f-body);font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45}
+.bank{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1.5px solid var(--sc);border-radius:10px;padding:8px 10px;margin-bottom:12px;font-size:15px}
+.bank b{font-family:var(--f-display);font-weight:400;color:var(--sc);margin-right:4px}
+.bank span{background:var(--chip);border-radius:6px;padding:1px 9px}
+ol.fill{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.9}
+ol.fill li::marker{color:var(--sc);font-weight:700}
+.blank{display:inline-block;border-bottom:2px solid var(--ink);min-width:5em;text-align:center;line-height:1.3;margin:0 3px}
+.ans{font-family:var(--f-pen);color:var(--pen);font-size:22px;line-height:1.15}
+.ansbox{font-family:var(--f-pen);color:var(--pen);font-size:21px;line-height:1.3;border-left:3px solid var(--pen);padding:2px 0 2px 10px;margin:6px 0 4px}
+table.ox{width:100%;border-collapse:collapse;font-size:15px}
+table.ox td{border-bottom:1px dashed var(--line);padding:9px 4px;vertical-align:middle}
+table.ox td.mark{width:100px;text-align:center;white-space:nowrap;color:var(--muted)}
+table.ox td.mark .box{display:inline-flex;gap:6px}
+table.ox td.mark .box i{display:inline-grid;place-items:center;width:28px;height:28px;border:1.5px solid var(--line);border-radius:7px;font-style:normal}
+table.ox td.mark .ans{font-size:26px}
+table.ox .why{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+table.ox .why i{display:inline-block;width:70%;border-bottom:1px solid var(--line);height:20px;vertical-align:bottom}
+.prompt{margin:0 0 8px;font-size:16px}
+.lines{display:flex;flex-direction:column}
+.lines i{display:block;height:36px;border-bottom:1px solid var(--line)}
+.drawbox{border:2px dashed var(--sc);border-radius:14px;min-height:var(--h,260px);margin-top:6px;position:relative}
+.drawbox::after{content:"✎ 그리는 곳";position:absolute;right:12px;bottom:8px;font-size:12px;color:var(--muted);background:var(--paper);padding:0 4px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick span{border:1.5px solid var(--line);border-radius:999px;padding:4px 14px;font-size:15px}
+.pick span.on{border:2.5px solid var(--pen);color:var(--pen)}
+.grid2{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+table.tbl th{background:var(--chip);font-weight:700;text-align:left;padding:7px 9px;border:1px solid var(--line);font-size:13.5px}
+table.tbl td{border:1px solid var(--line);padding:7px 9px;height:var(--rh,52px);vertical-align:top}
+table.tbl td.lab{width:28%;background:var(--bg);font-size:14px}
+table.tbl td .ans{font-size:19px}
+.match{display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);gap:10px 0;align-items:center;font-size:15px}
+.match div{border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;position:relative}
+.match .l::after,.match .r::before{content:"";position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:var(--sc);transform:translateY(-50%)}
+.match .l::after{right:-5px}.match .r::before{left:-5px}
+.order{display:flex;flex-direction:column;gap:8px}
+.order div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.order div i{width:34px;height:34px;border:1.5px solid var(--sc);border-radius:8px;display:grid;place-items:center;font-style:normal}
+.scale{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin:8px 0 6px}
+.scale .bar{display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding-top:0;position:relative}
+.scale .bar i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);margin-top:-9px}
+.fig{margin:4px 0 10px;overflow-x:auto}
+.fig svg{display:block;max-width:100%;height:auto}
+.promise{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:end}
+.promise b{font-family:var(--f-display);font-weight:400;font-size:16px;color:var(--sc)}
+.promise i{display:block;height:34px;border-bottom:1px solid var(--line)}
+.self{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:8px 12px;align-items:center;font-size:13.5px;border-top:2px solid var(--ink);padding-top:12px}
+.self b{font-family:var(--f-display);font-weight:400;font-size:16px}
+.self span{display:flex;justify-content:space-between;gap:8px;background:var(--bg);border-radius:8px;padding:6px 10px}
+.self em{font-style:normal;letter-spacing:2px;color:var(--sc);white-space:nowrap}
+@media (max-width:640px){.self{grid-template-columns:minmax(0,1fr)}}
+
+/* 교사용 */
+.teacher{border:2px solid var(--pen);border-radius:12px;padding:18px 20px;background:var(--paper)}
+.teacher h3{font-family:var(--f-display);font-weight:400;color:var(--pen);font-size:21px;margin:0 0 12px}
+.teacher h5{font-family:var(--f-display);font-weight:400;font-size:16px;margin:14px 0 6px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:4px}
+.flow div{background:var(--bg);border-radius:8px;padding:7px 9px;font-size:13px}
+.flow b{display:block;font-family:var(--f-display);font-weight:400;font-size:15px;color:var(--pen);font-variant-numeric:tabular-nums}
+@media (max-width:560px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.board{border:2px solid var(--ink);border-radius:8px;padding:10px 14px;background:#24382f;color:#f3f7ee;font-family:var(--f-pen);font-size:22px;line-height:1.35;white-space:pre-line}
+.teacher dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0;font-size:14px}
+.teacher dt{font-weight:700;white-space:nowrap}
+.teacher dd{margin:0}
+.teacher ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:4px}
+.note{font-size:12px;color:var(--muted);margin:12px 0 0}
+
+/* PDF 만들기용(화면 밖) */
+.pdf-root{position:fixed;left:-20000px;top:0;
+  --bg:#f1f4f2;--paper:#fff;--ink:#1d2b26;--muted:#5a6a63;--line:#cdd8d2;--chip:#e5ebe7;--pen:#c0392b;
+  --b12:#e0663f;--b34:#1f8a84;--b56:#4a55c9;--accent:#ffd34d;--accent-ink:#4d3c00;--on-sc:#fff;color:var(--ink);font-family:var(--f-body)}
+.pdf-page{width:794px;height:1123px;background:#fff;position:relative;overflow:hidden;font-size:15px;line-height:1.6}
+.pdf-page .sheet{border:none;border-radius:0;box-shadow:none;overflow:visible}
+.pdf-page .inner{padding:20px 46px 0}
+.pdf-page .band{padding:22px 46px 18px}
+.pdf-page .cont{padding:30px 46px 0}
+.pdf-page .teacher{margin:30px 46px 0;border-width:1.5px}
+.pdf-foot{position:absolute;left:46px;right:46px;bottom:22px;display:flex;justify-content:space-between;font-size:11px;color:#8a978f;border-top:1px solid #dfe6e2;padding-top:6px}
+
+.busy{position:fixed;inset:0;background:rgba(10,20,16,.45);display:grid;place-items:center;z-index:50;padding:16px}
+.busy div{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px 22px;font-size:15px;max-width:340px;text-align:center}
+.busy progress{width:100%;margin-top:10px;accent-color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.item,.tab,.chip,.btn{transition:background .15s,border-color .15s}}
+@media print{
+  :root,:root[data-theme="dark"]{--bg:#f1f4f2;--paper:#fff;--ink:#1d2b26;--muted:#5a6a63;--line:#cdd8d2;--chip:#e5ebe7;--pen:#c0392b;--b12:#e0663f;--b34:#1f8a84;--b56:#4a55c9;--on-sc:#fff;color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .filters,.list,.toolbar,header.top{display:none!important}
+  main.grid{display:block}.side{position:static!important;max-height:none!important;overflow:visible!important}
+  section.q{break-inside:avoid}.teacher{break-before:page}
+}
+</style>
+</head><body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo" aria-hidden="true"><i></i><b></b></div>
+      <div><h1>보결 다큐 꾸러미</h1><p class="sub">EBS·KBS 공식 채널 영상 + 생각하며 쓰는 활동지 · 교사는 활동지를 나눠 주고 영상만 틀면 돼요</p></div></div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="filters">
+    <div class="tabs" id="tabs" role="group" aria-label="학년 고르기"></div>
+    <div class="chips" id="chips" role="group" aria-label="주제 고르기"></div>
+    <p class="howto">꾸러미를 고르면 오른쪽에 활동지가 열려요. <b>교사용(정답)</b>을 누르면 예시 답안, 40분 운영 흐름, 칠판에 쓸 안내문이 함께 나옵니다.</p>
+  </div>
+
+  <main class="grid">
+    <div class="list" id="list" aria-live="polite"></div>
+    <div class="side" id="side"></div>
+  </main>
+</div>
+
+<script>
+/* ───────────── 꾸러미 데이터 ─────────────
+   clips: [영상ID, 영상 제목(짧게), 채널, 길이]
+   sec: 활동지 문항. st=단계(전/중/후). 빈칸은 [정답]. a=예시 답안(교사용) */
+const BANDS={"12":{label:"1~2학년",cls:"s12"},"34":{label:"3~4학년",cls:"s34"},"56":{label:"5~6학년",cls:"s56"}};
+const ST={pre:"영상 보기 전",mid:"영상 보면서",post:"영상 본 뒤"};
+
+const P=[
+/* ═════════ 1~2학년 ═════════ */
+{id:"polarbear",b:"12",t:"얼음이 사라지면 북극곰은?",q:"북극곰은 왜 배가 고플까?",topics:["환경","기후변화","동물"],when:"겨울 · 지구의 날(4.22)",
+ subj:["바른 생활: 자연과 더불어 사는 생활","슬기로운 생활: 계절(겨울)과 생명","국어: 듣고 떠오른 생각 말하기"],
+ clips:[["4UxUnlvzevA","이제 북극에서 북극곰을 볼 수 없을지도 모릅니다","EBS 컬렉션 - 사이언스","12:37"]],
+ goal:"북극곰이 살아가려면 얼음이 꼭 필요하다는 것을 알고, 지구를 지키는 작은 실천을 정할 수 있다.",
+ sec:[
+  {st:"pre",k:"draw",t:"북극을 떠올려요",s:"북극 하면 생각나는 것을 그리고, 낱말 두 개를 써요.",h:170,lines:1,a:"얼음, 눈, 북극곰, 바다표범, 추위 등 자유롭게"},
+  {st:"mid",k:"pick",t:"영상에 나온 것에 모두 ○ 해요",s:"북극에 살지 않는 동물이 숨어 있어요. 잘 보고 골라요.",opts:[["얼음",1],["북극곰",1],["바다표범",1],["펭귄",0],["새끼 곰",1],["야자나무",0]],a:"펭귄은 남극에 살아요. 북극에는 펭귄이 없어요."},
+  {st:"mid",k:"fill",t:"알맞은 낱말을 골라 써요",bank:["얼음","바다표범","녹아","먹이","더워져서"],items:["북극곰은 [얼음] 위에서 지내요.","북극곰은 [바다표범]을 잡아먹어요.","지구가 [더워져서] 얼음이 [녹아] 없어지고 있어요.","얼음이 없으면 북극곰은 [먹이]를 잡기 어려워요."]},
+  {st:"post",k:"think",t:"북극곰의 마음 말풍선",s:"얼음이 녹는 것을 본 북극곰은 어떤 말을 할까요?",lines:2,a:"\"얼음아, 녹지 마! 바다표범을 잡을 수가 없어.\" \"배고파요. 친구들아, 지구를 시원하게 해 줘.\""},
+  {st:"post",k:"pick",t:"북극곰을 돕는 행동에 ○ 해요",s:"내가 할 수 있는 것을 모두 골라요.",opts:[["안 쓰는 전등 끄기",1],["물 틀어 놓고 양치하기",0],["가까운 곳은 걸어가기",1],["다 먹지 못할 만큼 음식 받기",0],["텀블러 쓰기",1],["창문 열고 에어컨 켜기",0]],a:"전기를 아끼고, 자동차를 덜 타고, 쓰레기를 줄이면 지구가 덜 더워져요."},
+  {st:"post",k:"promise",t:"북극곰에게 하는 약속",s:"오늘부터 지킬 약속 두 가지를 써요.",n:2,a:"하나. 교실을 나갈 때 불을 끌게요. 둘. 급식을 남기지 않을게요."}
+ ],
+ self:["영상을 끝까지 잘 보았나요?","북극곰이 왜 힘든지 말할 수 있나요?","약속을 지킬 수 있나요?"],
+ board:"오늘은 북극곰 다큐를 봐요.\n① 영상 보기 전 1번 그리기\n② 영상 보면서 2~3번\n③ 영상 끝나고 4~6번\n다 한 사람은 그림을 꾸며요!",
+ tips:["2번의 '펭귄'은 일부러 넣은 함정입니다. 북극(북극곰)과 남극(펭귄)을 구분하게 해 주세요.","굶주린 북극곰 장면이 나오면 '우리가 도울 수 있는 방법'으로 이야기를 돌려 아이들이 지나치게 슬퍼하지 않도록 해 주세요.","「남극 친구 펭귄」 꾸러미와 이어서 쓰면 북극·남극 비교 수업이 됩니다."]},
+
+{id:"penguin",b:"12",t:"남극 펭귄과 과학자",q:"과학자는 펭귄을 어떻게 관찰할까?",topics:["과학","동물","탐구"],when:"겨울",
+ subj:["슬기로운 생활: 주변 생명 관찰하고 탐구하기","바른 생활: 생명을 소중히 여기기","국어: 본 것을 말과 글로 나타내기"],
+ clips:[["vH-EZhIleEM","남극에 사람들이 오자 신기한지 구경하러 온 펭귄 한 마리","KBS 동물티비 (다큐인사이트 「펭귄과 과학자」)","11:46"]],
+ goal:"펭귄의 생김새와 행동을 관찰해 기록하고, 동물을 존중하며 지켜보는 태도를 기를 수 있다.",
+ sec:[
+  {st:"pre",k:"think",t:"펭귄에게 궁금한 것",s:"펭귄을 만나면 무엇을 물어보고 싶나요?",lines:1,a:"\"춥지 않아?\" \"왜 못 날아?\" \"무엇을 먹어?\""},
+  {st:"mid",k:"table",t:"과학자처럼 관찰 기록장",s:"영상 속 펭귄을 잘 보고 써요.",head:["살펴볼 것","내가 본 것"],rows:["생김새 (색깔, 몸)","걷는 모습","하는 일 (먹기, 헤엄치기 등)"],a:["몸 앞쪽은 하얗고 등은 까매요. 부리와 날개가 있어요.","뒤뚱뒤뚱 걸어요. 배로 미끄러지기도 해요.","바다에서 헤엄치고, 새끼를 돌보고, 사람을 구경해요."]},
+  {st:"mid",k:"fill",t:"알맞은 낱말을 골라 써요",bank:["남극","날지","헤엄","관찰","멀리서"],items:["펭귄은 추운 [남극]에 살아요.","펭귄은 새이지만 하늘을 [날지] 못해요.","대신 바닷속에서 [헤엄]을 아주 잘 쳐요.","과학자는 펭귄을 자세히 [관찰]해요.","동물은 [멀리서] 조용히 지켜봐요."]},
+  {st:"post",k:"think",t:"왜 그럴까요?",s:"과학자는 왜 펭귄에게 가까이 가거나 만지지 않을까요?",lines:2,a:"펭귄이 놀라거나 무서워할 수 있어서요. 펭귄의 집과 새끼를 지켜 주려고요."},
+  {st:"post",k:"draw",t:"나도 펭귄 과학자",s:"내가 본 펭귄을 그리고, 이름을 지어 주세요.",h:220,lines:1,a:"관찰한 특징(흰 배, 검은 등, 부리)이 드러나면 칭찬해 주세요."}
+ ],
+ self:["펭귄을 자세히 보았나요?","본 것을 글로 썼나요?","동물을 아끼는 마음이 생겼나요?"],
+ board:"남극 펭귄을 만나요.\n① 1번: 펭귄에게 궁금한 것\n② 영상 보면서 2~3번 관찰 기록\n③ 영상 끝나고 4~5번\n※ 관찰 기록은 '본 것'을 그대로 써요.",
+ tips:["2번 관찰 기록은 정답이 하나가 아닙니다. '본 것'을 구체적으로 쓴 학생을 칭찬해 주세요.","영상 속 과학자들이 펭귄과 거리를 두는 장면을 함께 짚어 주면 4번에 도움이 됩니다.","시간이 남으면 펭귄 걸음 흉내 내기를 하고 '관찰한 대로 따라 하기'로 마무리해도 좋습니다."]},
+
+{id:"honeybee",b:"12",t:"부지런한 꿀벌의 하루",q:"꿀벌이 사라지면 어떻게 될까?",topics:["환경","동물","생태"],when:"봄 · 세계 벌의 날(5.20)",
+ subj:["슬기로운 생활: 봄·여름의 생명과 자연","바른 생활: 자연을 아끼는 생활","통합: 우리 주변의 생명 돌보기"],
+ clips:[["wY3RBR0YiC8","도시 꿀벌들의 부지런한 하루","KBS 환경스페셜","4:21"],["oAoMY3i2tQc","환경캠페인 - 하나뿐인 지구 | 꿀벌","EBS","1:21"]],
+ goal:"꿀벌이 꽃가루를 옮겨 열매를 맺게 돕는다는 것을 알고, 꿀벌에게 고마운 마음을 표현할 수 있다.",
+ sec:[
+  {st:"pre",k:"think",t:"꿀벌을 본 적 있나요?",s:"언제, 어디서 보았는지 써요. 본 적이 없으면 상상해서 써요.",lines:1,a:"봄에 놀이터 꽃밭에서 봤어요."},
+  {st:"mid",k:"order",t:"꿀벌의 하루를 차례대로",s:"영상을 보며 □ 안에 1, 2, 3, 4를 써요.",items:["꽃에서 꿀과 꽃가루를 모아요.","벌통으로 돌아와 꿀을 저장해요.","벌통에서 나와 꽃을 찾아 날아가요.","다른 꽃으로 날아가며 꽃가루를 옮겨요."],a:"3 → 1 → 4 → 2 (벌통에서 나옴 → 꿀 모으기 → 꽃가루 옮기기 → 벌통에 저장)"},
+  {st:"mid",k:"fill",t:"알맞은 낱말을 골라 써요",bank:["꽃가루","열매","꿀","벌통"],items:["꿀벌은 꽃에서 [꿀]을 모아요.","꿀벌 몸에 묻은 [꽃가루]가 다른 꽃으로 옮겨져요.","꽃가루가 옮겨지면 [열매]가 열려요.","꿀벌은 [벌통]에서 함께 살아요."]},
+  {st:"post",k:"pick",t:"꿀벌이 없으면 보기 힘들어지는 음식에 ○",s:"꽃이 피고 열매가 맺혀야 먹을 수 있는 것을 골라요.",opts:[["사과",1],["딸기",1],["소금",0],["수박",1],["물",0],["호박",1]],a:"사과, 딸기, 수박, 호박은 꽃가루가 옮겨져야 열매가 맺혀요. 소금과 물은 꿀벌과 관계없어요."},
+  {st:"post",k:"draw",t:"꿀벌을 위한 꽃밭",s:"꿀벌이 좋아할 꽃밭을 그리고, 꿀벌에게 고마운 말을 한 줄 써요.",h:220,lines:1,a:"\"꿀벌아, 맛있는 사과를 먹게 해 줘서 고마워.\""}
+ ],
+ self:["꿀벌이 하는 일을 알았나요?","차례를 바르게 정했나요?","고마운 마음을 표현했나요?"],
+ board:"꿀벌 영상을 봐요. (두 편, 약 6분)\n① 1번 먼저 쓰기\n② 영상 보면서 2~3번\n③ 영상 끝나고 4~5번\n※ 영상이 짧으니 한 번 더 봐도 좋아요.",
+ tips:["두 영상을 합쳐도 약 6분이라 한 번 더 틀어 주며 2번 순서 정하기를 확인하면 좋습니다.","'꽃가루 옮기기(수분)'라는 말은 쓰지 않아도 됩니다. '꽃가루를 옮겨서 열매가 생긴다'까지만 이해하면 충분합니다.","벌을 무서워하는 학생에게는 '꿀벌은 건드리지 않으면 먼저 쏘지 않는다'고 안심시켜 주세요."]},
+
+{id:"winterbug",b:"12",t:"곤충들의 겨울나기",q:"그 많던 곤충은 겨울에 어디로 갔을까?",topics:["과학","동물","계절"],when:"겨울 (11~2월)",
+ subj:["슬기로운 생활: 겨울철 동식물의 모습 탐구","바른 생활: 겨울을 건강하게 나기","국어: 겪은 일과 본 것 말하기"],
+ clips:[["EEwCuxkuBYw","추위를 견디는 곤충들의 겨울나기","EBS 컬렉션 - 사이언스","21:35"]],
+ goal:"곤충과 동물이 저마다 다른 방법으로 겨울을 난다는 것을 알고, 겨울을 나는 우리의 방법과 비교할 수 있다.",
+ sec:[
+  {st:"pre",k:"think",t:"겨울에 곤충을 본 적 있나요?",s:"여름에는 많던 곤충이 겨울에는 왜 잘 안 보일까요? 내 생각을 써요.",lines:2,a:"추워서 숨었을 것 같아요. 땅속에서 자고 있을 것 같아요."},
+  {st:"mid",k:"table",t:"누가, 어디서 겨울을 날까?",s:"영상에 나온 곤충이나 동물을 세 가지 골라 써요.",head:["곤충·동물 이름","겨울을 나는 곳이나 방법"],rows:["","",""],a:["(예) 애벌레 / 나무껍질 밑이나 땅속에서 지내요.","(예) 알 / 나뭇가지나 풀줄기에 붙어 봄을 기다려요.","(예) 물까마귀 / 차가운 물속에 잠수해서 먹이를 잡아요."]},
+  {st:"mid",k:"pick",t:"곤충이 겨울을 나는 곳에 ○",s:"영상을 보며 알맞은 곳을 모두 골라요.",opts:[["땅속",1],["나무껍질 밑",1],["낙엽 밑",1],["뜨거운 모래사장",0],["바위 틈",1]],a:"곤충은 바람과 추위를 피할 수 있는 땅속, 나무껍질 밑, 낙엽 밑, 바위 틈에서 겨울을 나요."},
+  {st:"post",k:"table",t:"곤충과 나, 겨울나기 비교",s:"곤충과 나는 추위를 어떻게 이겨 낼까요?",head:["","겨울을 나는 방법"],rows:["곤충","나"],a:["추위를 피할 곳에 숨어서 가만히 지내요. 알이나 번데기로 지내기도 해요.","두꺼운 옷과 장갑을 끼고, 따뜻한 집에서 지내요."]},
+  {st:"post",k:"draw",t:"봄을 기다리는 곤충",s:"가장 기억에 남는 곤충의 겨울 집을 그리고, 곤충에게 한마디 써요.",h:200,lines:1,a:"\"애벌레야, 봄에 나비가 되어 다시 만나자!\""}
+ ],
+ self:["영상 속 곤충 이름을 기억하나요?","곤충과 나를 비교했나요?","끝까지 집중해서 보았나요?"],
+ board:"곤충들의 겨울나기 (약 22분)\n① 1번 먼저 쓰기\n② 영상 보면서 2~3번\n③ 영상 끝나고 4~5번\n※ 곤충 이름을 모르면 생김새를 써도 돼요.",
+ tips:["영상이 약 22분으로 깁니다. 2번 표는 영상 중간에 잠시 멈추고 쓰게 해도 좋습니다.","2번은 영상에 나온 곤충·동물이면 모두 정답입니다. 이름을 모르면 '빨간 무당벌레'처럼 생김새로 써도 인정해 주세요.","곤충이 알·애벌레·번데기·어른벌레 가운데 다양한 모습으로 겨울을 난다는 점은 3학년 과학(동물의 한살이)으로 이어집니다."]},
+
+{id:"hangeul",b:"12",t:"세종대왕과 한글",q:"세종대왕은 왜 한글을 만들었을까?",topics:["국어","역사","우리나라"],when:"한글날(10.9) · 언제나",
+ subj:["국어: 한글 자모의 모양과 소리 알기","국어: 한글의 소중함 알기","즐거운 생활·바른 생활: 우리나라 문화"],
+ clips:[["XHNqrA1enxc","백성을 위해 세종대왕이 만든 글자, 한글!","KBS Kids (별별 역사 기차)","10:13"]],
+ goal:"세종대왕이 백성을 위해 한글을 만든 까닭을 알고, 한글 자음과 모음의 모양을 살펴볼 수 있다.",
+ sec:[
+  {st:"pre",k:"think",t:"글자가 없다면?",s:"세상에 글자가 하나도 없다면 무엇이 불편할까요?",lines:2,a:"책을 못 읽어요. 편지를 못 써요. 간판을 못 읽어서 길을 잃어요."},
+  {st:"mid",k:"fill",t:"알맞은 낱말을 골라 써요",bank:["세종대왕","한자","백성","10월 9일","훈민정음"],items:["한글을 만든 임금님은 [세종대왕]이에요.","옛날에는 [한자]가 너무 어려워서 글을 못 읽는 사람이 많았어요.","세종대왕은 [백성]들이 쉽게 글을 쓰도록 한글을 만들었어요.","처음 만든 한글의 이름은 [훈민정음]이에요.","한글을 기념하는 한글날은 [10월 9일]이에요."]},
+  {st:"mid",k:"match",t:"모음은 무엇을 본떴을까요?",s:"알맞은 것끼리 선으로 이어요.",left:["·","ㅡ","ㅣ"],right:["사람이 서 있는 모습","둥근 하늘","평평한 땅"],ans:"· - 둥근 하늘 / ㅡ - 평평한 땅 / ㅣ - 사람이 서 있는 모습"},
+  {st:"post",k:"think",t:"모음을 만들어 봐요",s:"·, ㅡ, ㅣ를 합쳐서 만들 수 있는 모음을 세 개 써 보세요.",lines:1,a:"ㅏ(ㅣ+·), ㅓ(·+ㅣ), ㅗ(·+ㅡ), ㅜ(ㅡ+·)"},
+  {st:"post",k:"think",t:"세종대왕께 편지",s:"세종대왕께 고마운 마음을 담아 세 문장으로 편지를 써요.",lines:4,a:"세종대왕님, 한글을 만들어 주셔서 고맙습니다. 덕분에 저는 동화책을 혼자 읽을 수 있어요. 한글을 바르고 예쁘게 쓸게요."}
+ ],
+ self:["한글을 만든 까닭을 말할 수 있나요?","모음의 모양을 알았나요?","편지를 정성껏 썼나요?"],
+ board:"세종대왕과 한글 (약 10분)\n① 1번 먼저 쓰기\n② 영상 보면서 2~3번\n③ 영상 끝나고 4~5번\n※ 편지는 바른 글씨로!",
+ tips:["모음 ·(아래아)는 지금은 쓰지 않는 글자라 아이들이 낯설어합니다. 칠판에 크게 써 주세요.","4번은 ㅏ, ㅓ, ㅗ, ㅜ 가운데 세 개면 정답입니다. 1학년은 두 개만 써도 칭찬해 주세요.","영상에서 자음이 발음 기관의 모양을 본떴다는 설명이 나오면 'ㅁ' 소리를 내며 입 모양을 함께 확인해 보세요."]},
+
+/* ═════════ 3~4학년 ═════════ */
+{id:"braille",b:"34",t:"손끝으로 읽는 글자, 점자",q:"점자로 '사랑해'를 쓰면 왜 거꾸로일까?",topics:["장애 이해","국어","인권"],when:"한글 점자의 날(11.4) · 장애인의 날(4.20)",
+ subj:["도덕: 다른 사람을 존중하고 배려하기","국어: 한글의 가치 알기","사회: 다양한 사람이 함께 사는 사회"],
+ clips:[["0QJnWZM6Zx0","특별한 필기 - 점자로 필기를 해 보자","EBS 지식채널e","5:15"],["oe0ZCTYrmRo","한글 점자 '훈맹정음' 100주년","KBS News (2026.11.03.)","2:07"]],
+ goal:"한글 점자의 원리와 만든 사람을 알고, 시각장애인이 불편 없이 살 수 있는 환경을 제안할 수 있다.",
+ sec:[
+  {st:"pre",k:"think",t:"눈을 감고 1분",s:"눈을 감고 필통에서 연필을 찾아보세요. 어떤 점이 어려웠나요?",lines:2,a:"어떤 것이 연필인지 손으로 만져서 구분해야 해서 오래 걸렸어요."},
+  {st:"mid",k:"fill",t:"영상을 보며 빈칸 채우기",bank:["6개","손끝","박두성","훈맹정음","1926년 11월 4일","거꾸로"],items:["점자는 볼록 튀어나온 점 [6개]로 한 칸을 만들어요.","시각장애인은 점자를 [손끝]으로 만져서 읽어요.","한글 점자를 만든 사람은 송암 [박두성] 선생님이에요.","한글 점자의 이름은 [훈맹정음]이에요.","한글 점자는 [1926년 11월 4일]에 세상에 알려졌어요.","점자를 손으로 쓸 때는 종이 뒤에서 눌러 찍기 때문에 [거꾸로] 써야 해요."],extra:"한글날"},
+  {st:"mid",k:"fig",t:"점자 한 칸 살펴보기",s:"점자 한 칸에는 점 자리가 여섯 개 있어요. 그림의 빈 동그라미에 점 번호(1~6)를 써 보세요.",fig:"cell",a:"왼쪽 줄 위에서 아래로 1·2·3, 오른쪽 줄 위에서 아래로 4·5·6"},
+  {st:"post",k:"think",t:"영상 제목의 비밀",s:"영상 제목 'ㅐㅎㅇㅏㄹㅏㅅ = ♥'은 무슨 뜻일까요? 왜 이렇게 썼는지 까닭과 함께 써요.",lines:3,a:"'사랑해'를 자모로 풀어 거꾸로 쓴 것이에요. 점자를 손으로 쓸 때는 종이 뒷면에서 점을 눌러 찍어서, 앞면에서 바르게 읽히려면 오른쪽에서 왼쪽으로 거꾸로 써야 하기 때문이에요."},
+  {st:"post",k:"table",t:"우리 주변 점자 탐정",s:"점자가 있는 곳과 더 필요한 곳을 찾아 써요.",head:["점자가 있는 곳","점자가 더 필요한 곳과 까닭"],rows:["",""],a:["엘리베이터 버튼, 지하철 손잡이와 안내판, 음료수 캔, 약 상자","캔 음료(대부분 '음료'라고만 써 있어 무슨 음료인지 몰라요), 식당 메뉴판, 학교 교실 문패"]},
+  {st:"post",k:"think",t:"박두성 선생님께",s:"박두성 선생님이 이름을 '훈맹정음'이라고 지은 까닭을 짐작하고, 선생님께 한 문장 편지를 써요.",lines:3,a:"훈민정음처럼 '시각장애인을 가르치는 바른 소리'라는 뜻으로 지은 것 같아요. / 선생님 덕분에 시각장애인도 한글로 책을 읽게 되었어요. 감사합니다."}
+ ],
+ self:["점자의 원리를 설명할 수 있나요?","주변의 점자를 찾아보았나요?","불편한 점을 바꿀 방법을 생각했나요?"],
+ board:"점자 영상 두 편 (약 8분)\n① 1번: 눈 감고 연필 찾기 (1분)\n② 영상 보면서 2~3번\n③ 영상 끝나고 4~6번\n※ 4번 제목의 비밀을 꼭 풀어 보세요!",
+ tips:["2026년은 훈맹정음 반포 100주년입니다. 두 번째 영상(KBS 뉴스)이 이 소식을 다룹니다.","낱말 상자의 '한글날'은 쓰지 않는 함정 낱말입니다.","1번 활동은 짝끼리 한 명은 눈을 감고 한 명은 지켜보게 하면 안전합니다. 장애를 '불쌍함'이 아니라 '환경이 바뀌면 줄어드는 불편'으로 이야기해 주세요.","5번의 캔 음료 점자는 실제로 '음료', '탄산'처럼만 표기돼 종류를 알 수 없다는 문제가 꾸준히 지적돼 왔습니다."]},
+
+{id:"water",b:"34",t:"물의 여행, 물의 날",q:"물은 어디서 와서 어디로 갈까?",topics:["과학","환경","세계시민"],when:"세계 물의 날(3.22)",
+ subj:["과학: 물의 순환과 물의 중요성","사회: 지구촌 문제와 함께 사는 삶","도덕: 자연과 공존하기"],
+ clips:[["Uxw0P5y5y90","돌아온 물의 비밀","EBS 지식채널e","4:50"],["xXhIPnQH6tA","세계 물의 날 - 전 세계 18억 명의 사람들은 물을 구하러 나선다","EBS 지식채널e","5:37"]],
+ goal:"물이 모습을 바꾸며 지구를 돌고 돈다는 것을 알고, 물 부족 문제를 내 생활과 연결해 실천할 수 있다.",
+ sec:[
+  {st:"pre",k:"think",t:"오늘 내가 쓴 물",s:"오늘 아침부터 지금까지 물을 쓴 일을 모두 써 보세요.",lines:2,a:"세수, 양치, 화장실 변기, 물 마시기, 손 씻기, 급식 조리"},
+  {st:"mid",k:"fig",t:"물의 여행 지도",s:"영상을 보며 ①~④에 알맞은 말을 써요. (낱말: 비·눈, 구름, 증발, 강·땅속)",fig:"cycle",a:"① 증발 ② 구름 ③ 비·눈 ④ 강·땅속 (바다로 다시 흘러가요)"},
+  {st:"mid",k:"ox",t:"맞으면 ○, 틀리면 ×",s:"× 이면 까닭을 짧게 써요.",why:true,items:[["지구의 물은 모습을 바꾸며 계속 돌고 돈다.",1],["지구에 있는 물은 대부분 바로 마실 수 있다.",0,"대부분은 짠 바닷물이고, 마실 수 있는 민물은 아주 적어요."],["세계 어딘가에는 물을 구하려고 매일 먼 길을 걷는 사람들이 있다.",1],["세계 물의 날은 3월 22일이다.",1]]},
+  {st:"post",k:"think",t:"물방울의 일기",s:"내가 물방울이라면? 바다에서 출발해 다시 바다로 돌아오는 여행을 일기로 써 보세요.",lines:5,a:"햇볕이 따뜻해서 나는 수증기가 되어 하늘로 올라갔다. 친구들과 모여 구름이 되었는데 무거워져서 비가 되어 산에 떨어졌다. 땅속으로 스며들었다가 강을 따라 흘러 다시 바다에 왔다."},
+  {st:"post",k:"think",t:"물을 구하러 가는 친구에게",s:"영상 속 물을 구하러 매일 먼 길을 걷는 아이를 떠올려요. 그 아이가 학교에 가지 못한다면 어떤 문제가 생길까요?",lines:3,a:"공부를 못 해서 꿈을 이루기 어려워요. 더러운 물을 마시면 병에 걸려요. 물 긷는 데 하루가 다 가서 놀 시간도 없어요."},
+  {st:"post",k:"promise",t:"우리 집 물 지킴이 약속",s:"물을 아끼는 방법 세 가지를 정해요.",n:3,a:"하나. 양치할 때 컵 쓰기 / 둘. 샤워 시간 5분 줄이기 / 셋. 먹을 만큼만 물 따르기"}
+ ],
+ self:["물의 순환을 설명할 수 있나요?","물 부족 문제를 이해했나요?","실천 약속을 정했나요?"],
+ board:"물 영상 두 편 (약 10분)\n① 1번 먼저 쓰기\n② 영상 보면서 2~3번\n③ 영상 끝나고 4~6번\n※ 4번 물방울 일기는 5줄 꽉 채우기!",
+ tips:["4학년 과학 '물의 여행(물의 순환)' 단원과 바로 이어집니다.","2번 그림의 정답 순서는 '증발 → 구름 → 비·눈 → 강·땅속'이며, 화살표가 다시 바다로 돌아가는 고리임을 강조해 주세요.","3번의 '마실 수 있는 물은 아주 적다'는 지구 물의 약 97%가 바닷물이라는 사실로 보충할 수 있습니다."]},
+
+{id:"plastic",b:"34",t:"플라스틱, 고마운 발명? 골칫거리?",q:"플라스틱은 왜 사라지지 않을까?",topics:["환경","과학","자원"],when:"세계 환경의 날(6.5) · 언제나",
+ subj:["과학: 물질의 성질과 쓰임","사회: 환경 문제와 해결","실과·도덕: 지속 가능한 생활 실천"],
+ clips:[["eZq4J8GNh4Y","플라스틱 A to Z (만들어진 배경부터 환경 문제까지)","EBS 컬렉션 - 사이언스","8:48"]],
+ goal:"플라스틱의 좋은 점과 문제점을 비교하고, 플라스틱을 줄이는 방법을 근거를 들어 제안할 수 있다.",
+ sec:[
+  {st:"pre",k:"think",t:"내 주변 플라스틱 찾기",s:"지금 내 책상과 가방에서 플라스틱으로 된 물건을 다섯 개 찾아 써요.",lines:2,a:"필통, 자, 볼펜, 물통, 파일, 지우개 포장, 가방 지퍼"},
+  {st:"mid",k:"fill",t:"영상을 보며 빈칸 채우기",bank:["코끼리 상아","가볍고","튼튼해서","썩지","미세플라스틱","바다"],items:["플라스틱은 당구공을 만들던 [코끼리 상아]를 대신할 재료를 찾다가 만들어졌어요.","플라스틱은 [가볍고] 모양을 마음대로 바꿀 수 있어요.","잘 깨지지 않고 [튼튼해서] 여러 곳에 쓰여요.","하지만 플라스틱은 오랫동안 [썩지] 않아요.","잘게 부서진 [미세플라스틱]은 물고기 몸에 들어가 결국 우리 몸으로 돌아와요."],extra:"바다"},
+  {st:"mid",k:"table",t:"플라스틱 저울",s:"영상에서 알게 된 플라스틱의 좋은 점과 문제점을 두 가지씩 써요.",head:["좋은 점","문제점"],rows2:2,a:[["가볍고 값이 싸요.","수백 년 동안 썩지 않아 쓰레기로 남아요."],["모양을 마음대로 만들 수 있고 튼튼해요.","바다 동물이 먹이로 알고 삼키고, 미세플라스틱이 되어 우리 몸에 들어와요."]]},
+  {st:"post",k:"think",t:"플라스틱 없는 하루",s:"내일 하루 동안 플라스틱을 하나도 쓰지 못한다면 무엇이 가장 불편할까요? 그래도 줄일 수 있는 것은 무엇일까요?",lines:3,a:"물통, 볼펜, 칫솔을 못 써서 불편해요. 하지만 비닐봉지 대신 장바구니, 일회용 컵 대신 텀블러는 쉽게 바꿀 수 있어요."},
+  {st:"post",k:"scale",t:"내 생각은 어디쯤?",s:"\"학교 매점과 급식에서 일회용 플라스틱을 모두 없애야 한다.\" 내 생각에 ○ 하고 까닭을 써요.",left:"반대",right:"찬성",lines:3,a:"(찬성 예) 하루에 버리는 일회용품이 많아서 학교부터 줄이면 효과가 커요. / (반대 예) 위생 때문에 꼭 필요한 경우도 있으니 줄이는 것부터 시작해요. → 까닭이 영상 내용과 이어지면 모두 정답"},
+  {st:"post",k:"promise",t:"우리 반 플라스틱 다이어트",s:"우리 반이 일주일 동안 함께 지킬 약속 두 가지를 써요.",n:2,a:"하나. 개인 컵 쓰기 / 둘. 분리배출할 때 라벨 떼고 헹구기"}
+ ],
+ self:["좋은 점과 문제점을 비교했나요?","까닭을 들어 내 생각을 썼나요?","실천 약속을 정했나요?"],
+ board:"플라스틱 영상 (약 9분)\n① 1번: 내 주변 플라스틱 찾기\n② 영상 보면서 2~3번\n③ 영상 끝나고 4~6번\n※ 5번은 정답이 없어요. 까닭이 중요해요!",
+ tips:["낱말 상자의 '바다'는 쓰지 않는 함정 낱말입니다.","5번은 찬반 정답이 없습니다. 영상 내용을 근거로 쓴 학생을 칭찬해 주세요.","1번에서 찾은 물건으로 '오래 쓰는 플라스틱 vs 한 번 쓰고 버리는 플라스틱'을 나눠 보게 하면 4번 생각이 깊어집니다."]},
+
+{id:"dokdo",b:"34",t:"독도를 지키는 사람들",q:"독도에는 누가, 어떻게 살고 있을까?",topics:["사회","우리나라","계기교육"],when:"독도의 날(10.25)",
+ subj:["사회: 우리 국토의 위치와 영역","사회: 우리 지역과 국토를 사랑하는 마음","도덕: 나라를 사랑하는 마음"],
+ clips:[["mPvb7utR4ZY","독도수비대와 해양 경찰 - 국토의 끝, 독도를 가다","EBS 한국기행","15:09"]],
+ goal:"독도의 위치와 모습을 알고, 독도를 지키는 사람들의 노력을 통해 우리 땅을 아끼는 마음을 표현할 수 있다.",
+ sec:[
+  {st:"pre",k:"think",t:"독도에 대해 아는 것",s:"독도에 대해 알고 있는 것을 모두 써요. (노래, 동물, 위치 등)",lines:2,a:"우리나라 동쪽 끝 섬이에요. '독도는 우리 땅' 노래가 있어요. 괭이갈매기가 살아요."},
+  {st:"mid",k:"fill",t:"독도 신분증",s:"영상과 아래 낱말 상자를 보고 빈칸을 채워요.",bank:["동쪽","울릉도","동도","서도","독도경비대","10월 25일"],items:["독도는 우리나라 가장 [동쪽]에 있는 섬이에요.","독도에서 가장 가까운 우리 섬은 [울릉도]예요.","독도는 큰 섬 두 개인 [동도]와 [서도], 그리고 작은 바위섬들로 이루어져 있어요.","독도에는 섬을 지키는 [독도경비대]가 살고 있어요.","독도의 날은 [10월 25일]이에요."]},
+  {st:"mid",k:"table",t:"독도를 지키는 사람들",s:"영상에 나온 사람들이 하는 일과 힘든 점을 써요.",head:["누가","하는 일","힘든 점"],rows:["독도경비대",""],cols3:true,a:[["","섬 곳곳을 살피며 독도를 지켜요. 날씨와 바다를 관찰해요.","파도가 높으면 배가 못 들어와 고립돼요. 가족과 떨어져 지내요."],["(예) 해양 경찰","독도 주변 바다를 지키고 배를 안내해요.","거센 바람과 파도 속에서 일해요."]]},
+  {st:"post",k:"think",t:"고립된다는 것",s:"날씨가 나빠 배가 며칠씩 들어오지 못하면 독도에 있는 사람들은 어떤 어려움을 겪을까요? 두 가지 써요.",lines:3,a:"먹을 것과 물 같은 물건을 받지 못해요. 아파도 병원에 가기 어려워요. 가족을 만나지 못해 외로워요."},
+  {st:"post",k:"think",t:"고마운 마음 전하기",s:"독도를 지키는 분들께 감사 편지를 네 문장 이상 써요.",lines:5,a:"독도경비대 아저씨, 안녕하세요. 영상에서 거센 파도 속에서도 독도를 지키시는 모습을 봤어요. 덕분에 독도가 우리 땅으로 든든하게 지켜지고 있어요. 건강하시고 꼭 가족과 따뜻한 시간 보내세요."},
+  {st:"post",k:"think",t:"독도 홍보 한 줄",s:"친구들에게 독도를 알리는 짧은 광고 문구를 만들어요.",lines:1,a:"\"동해의 막내 섬 독도, 오늘도 우리가 지켜요!\""}
+ ],
+ self:["독도의 위치와 모습을 알았나요?","지키는 분들의 노력을 이해했나요?","편지를 정성껏 썼나요?"],
+ board:"독도를 지키는 사람들 (약 15분)\n① 1번 먼저 쓰기\n② 영상 보면서 2~3번\n③ 영상 끝나고 4~6번\n※ 5번 감사 편지는 4문장 이상!",
+ tips:["영상은 2010년 방송분(한국기행 '울릉도 5부')의 일부라 지금과 다른 점이 있을 수 있습니다.","독도는 동도·서도와 89개의 부속 섬으로 이루어져 있고, 행정 구역은 경상북도 울릉군 울릉읍 독도리입니다.","영토 문제를 다른 나라에 대한 미움으로 이끌지 말고, '우리 땅을 알고 아끼는 마음'에 초점을 두세요."]},
+
+{id:"puppy",b:"34",t:"강아지 공장을 아시나요?",q:"펫숍의 강아지는 어디에서 왔을까?",topics:["생명 존중","동물","도덕"],when:"세계 동물의 날(10.4) · 언제나",
+ subj:["도덕: 생명을 존중하는 태도","과학: 동물의 생활과 한살이","사회: 우리 사회의 문제 해결"],
+ clips:[["b21DwPuFsTQ","하나뿐인 지구 - 강아지 공장을 아시나요?","EBS 다큐","12:44"]],
+ goal:"강아지 공장의 문제를 알고, 반려동물을 맞이할 때 생명을 책임지는 태도를 가질 수 있다.",
+ sec:[
+  {st:"pre",k:"think",t:"강아지를 키운다면?",s:"강아지를 키우고 싶은 까닭과, 키우기 전에 생각해야 할 점을 하나씩 써요.",lines:2,a:"귀여워서 같이 놀고 싶어요. / 매일 산책시키고 밥을 챙길 수 있는지 생각해야 해요."},
+  {st:"mid",k:"fill",t:"영상을 보며 빈칸 채우기",bank:["번식","철창","새끼","물건","입양","펫숍"],items:["강아지 공장은 강아지를 팔기 위해 많이 [번식]시키는 곳이에요.","어미 개들은 좁은 [철창] 안에서 지내요.","어미 개는 평생 [새끼]만 낳다가 버려지기도 해요.","강아지 공장에서 태어난 강아지는 [펫숍]에서 팔려요.","영상은 \"사지 말고 [입양]하세요\"라고 말해요."],extra:"물건"},
+  {st:"mid",k:"table",t:"두 강아지의 마음",s:"같은 곳에서 태어난 두 강아지가 되어 마음을 써 보세요.",head:["","이런 마음일 거예요"],rows:["철창 속 어미 개","펫숍 유리창 속 아기 강아지"],a:["밖에 나가 뛰어 보고 싶어. 아기들을 오래 돌보고 싶은데 자꾸 데려가서 슬퍼.","엄마가 보고 싶어. 사람들이 너무 많이 두드려서 무서워."]},
+  {st:"post",k:"think",t:"왜 문제일까요?",s:"강아지 공장이 계속 생기는 까닭은 무엇일까요? '사는 사람'과 '파는 사람'을 넣어 설명해요.",lines:3,a:"아기 강아지를 사려는 사람이 많으니까, 파는 사람은 돈을 벌려고 강아지를 많이 번식시켜요. 사는 사람이 줄면 강아지 공장도 줄어들 거예요."},
+  {st:"post",k:"pick",t:"반려동물 맞이 체크리스트",s:"반려동물을 맞이하기 전에 꼭 확인할 것에 모두 ○ 해요.",opts:[["10년 넘게 함께할 수 있나요?",1],["가족 모두 찬성했나요?",1],["유행하는 품종인가요?",0],["병원비와 사료비를 준비했나요?",1],["매일 산책할 시간이 있나요?",1],["작고 귀여운 아기인가요?",0]],a:"품종과 크기, 귀여움은 생명을 책임지는 일과 관계없어요."},
+  {st:"post",k:"think",t:"동물 보호 캠페인",s:"강아지 공장을 줄이기 위한 캠페인 문구와 그 문구를 고른 까닭을 써요.",lines:3,a:"\"반려동물은 장난감이 아니라 가족입니다. 사지 말고 입양하세요.\" / 사람들이 동물을 물건처럼 여기지 않게 하려고요."}
+ ],
+ self:["강아지 공장의 문제를 알았나요?","동물의 마음을 생각해 보았나요?","책임지는 태도를 갖게 되었나요?"],
+ board:"강아지 공장 다큐 (약 13분)\n① 1번 먼저 쓰기\n② 영상 보면서 2~3번\n③ 영상 끝나고 4~6번\n※ 마음이 힘들면 선생님께 말해 주세요.",
+ tips:["좁은 철창과 아픈 개의 모습이 나옵니다. 영상 전에 '불편한 장면이 있을 수 있다'고 미리 알려 주세요.","낱말 상자의 '물건'은 쓰지 않는 함정 낱말입니다. 강아지를 물건처럼 다루는 것이 문제라는 이야기로 이어 가면 좋습니다.","영상은 2015년 방송분이라 지금의 법과 제도와 다를 수 있습니다. 집에서 펫숍 강아지를 키우는 학생이 있을 수 있으니 '산 사람'을 비난하는 흐름은 피해 주세요."]},
+
+/* ═════════ 5~6학년 ═════════ */
+{id:"clothes",b:"56",t:"내가 버린 옷은 어디로 갔을까?",q:"헌 옷 수거함 너머의 여행",topics:["환경","세계시민","소비"],when:"세계 환경의 날(6.5) · 블랙프라이데이(11월)",
+ subj:["사회: 지구촌 환경 문제와 지속 가능한 미래","실과: 옷의 관리와 지속 가능한 의생활","도덕: 지구 공동체 의식"],
+ clips:[["u-MzgRpuzYE","세계 각국에서 날아와 쓰레기가 되어 쌓여 가는 헌 옷","KBS 환경스페셜","3:30"],["sKsloL7vUJE","의류 공장으로 더럽혀진 방글라데시의 땅","KBS 환경스페셜","4:31"],["O9HuDEVUtzw","우리는 플라스틱을 입고 있다?","KBS 환경스페셜","3:10"]],
+ goal:"옷이 만들어지고 버려지는 과정에서 생기는 환경 문제를 지구촌 관점으로 분석하고, 나의 의생활을 바꾸는 방법을 제안할 수 있다.",
+ sec:[
+  {st:"pre",k:"table",t:"내 옷의 정체",s:"지금 입은 옷의 안쪽 라벨(혼용률)을 확인해 써요. 라벨이 없으면 짝의 것을 봐도 돼요.",head:["옷","라벨에 적힌 소재와 %"],rows:["윗옷","겉옷 또는 바지"],a:["(예) 면 60%, 폴리에스터 40%","(예) 폴리에스터 100%"]},
+  {st:"mid",k:"table",t:"헌 옷의 여행 기록",s:"세 영상에서 알게 된 내용을 장면별로 정리해요.",head:["영상","어디에서","무슨 일이 일어나나요?"],rows:["① 헌 옷 무덤","② 의류 공장","③ 플라스틱 옷"],a:[["아프리카 가나","선진국에서 수출한 헌 옷이 시장에서 다 팔리지 못하고 쓰레기 산이 되어 강과 바다로 흘러가요. 소가 옷을 먹기도 해요."],["방글라데시","옷을 염색하고 만드는 공장의 폐수 때문에 강과 땅이 오염되고 사람들이 병들어요."],["우리 옷장","옷 대부분이 폴리에스터 같은 합성섬유, 즉 플라스틱이라 빨 때마다 미세플라스틱이 나와요."]]},
+  {st:"mid",k:"fill",t:"핵심 내용 쓰기",s:"낱말 상자 없이 영상에서 들은 말을 써요.",items:["폴리에스터 같은 합성섬유는 석유로 만든 [플라스틱]이에요.","합성섬유 옷을 세탁하면 [미세플라스틱]이 물에 섞여 바다로 흘러가요.","헌 옷 수거함에 넣은 옷의 상당수는 다른 나라로 [수출]돼요.","팔리지 못한 헌 옷은 결국 [쓰레기]가 되어 쌓여요."]},
+  {st:"post",k:"think",t:"누구의 책임일까?",s:"가나와 방글라데시 사람들이 겪는 문제는 그 나라 사람들만의 책임일까요? 영상 내용을 근거로 내 생각을 써요.",lines:4,a:"아니에요. 옷을 싸게 많이 사고 쉽게 버리는 나라의 소비자와, 값싸게 만들려고 환경을 지키지 않는 기업에도 책임이 있어요. 옷은 여러 나라를 거쳐 만들어지고 버려지기 때문에 지구촌 모두의 문제예요."},
+  {st:"post",k:"table",t:"해결 방법 제안서",s:"세 주체가 각각 할 수 있는 일을 써요.",head:["누가","할 수 있는 일"],rows:["나(소비자)","옷 만드는 기업","정부·국제 사회"],a:["필요한 옷만 사고 오래 입기, 물려 입기·바꿔 입기, 수선해서 입기","오래 입는 옷 만들기, 폐수 정화하기, 재활용 소재 쓰기, 팔고 남은 옷 책임지기","헌 옷 수출과 버리기 규칙 만들기, 환경을 해친 기업에 책임 묻기"]},
+  {st:"post",k:"promise",t:"나의 옷장 다짐",s:"다음 계절까지 지킬 다짐 두 가지와 그 까닭을 써요.",n:2,a:"하나. 새 옷을 사기 전에 옷장을 먼저 확인할게요. 비슷한 옷이 많기 때문이에요. / 둘. 작아진 옷은 동생이나 나눔 장터에 물려줄게요."}
+ ],
+ self:["세 영상의 내용을 정리했나요?","근거를 들어 책임을 따졌나요?","실천할 수 있는 방법을 제안했나요?"],
+ board:"헌 옷의 여행 (KBS 영상 3편, 약 11분)\n① 1번: 내 옷 라벨 확인하기\n② 영상 보면서 2~3번\n③ 영상 끝나고 4~6번\n※ 4번은 '근거'가 핵심!",
+ tips:["세 영상은 KBS 환경스페셜 「옷을 위한 지구는 없다」(2021)의 짧은 클립입니다. 아래 '이어보기' 링크로 한 번에 틀 수 있습니다.","1번 라벨 확인에서 폴리에스터·나일론·아크릴이 플라스틱 섬유라는 점을 짚어 주면 3번 영상이 와닿습니다.","4번은 '가나 사람들 탓'이나 '우리가 나쁘다'의 한쪽으로 몰리지 않게, 생산·소비·처리에 얽힌 여러 주체를 찾도록 이끌어 주세요."]},
+
+{id:"carbon",b:"56",t:"탄소 이야기 3부작",q:"내 밥상과 콘센트에도 탄소가 있다고?",topics:["환경","기후변화","과학"],when:"지구의 날(4.22) · 에너지의 날(8.22)",
+ subj:["과학: 기후 변화와 우리 생활","사회: 지속 가능한 지구촌","실과: 에너지와 지속 가능한 생활"],
+ clips:[["XVAoQ60yAZc","지구를 뜨겁게 만드는 탄소 이야기 (1~3부)","EBS 지식채널e (EBS 컬렉션)","11:04"]],
+ goal:"탄소가 지구 온난화를 일으키는 과정과 탄소 중립의 뜻을 알고, 식생활과 에너지 생활에서 탄소를 줄이는 방법을 계획할 수 있다.",
+ sec:[
+  {st:"pre",k:"think",t:"탄소 중립, 들어 봤나요?",s:"'탄소 중립'이 무슨 뜻일지 낱말을 보고 짐작해 써요.",lines:2,a:"탄소를 아예 안 내보내는 것? / 탄소를 내보낸 만큼 다시 없애는 것?"},
+  {st:"mid",k:"table",t:"3부작 한 줄 요약",s:"영상은 세 편이 이어져요. (1부 00:00 · 2부 03:42 · 3부 08:18) 각 편의 핵심을 써요.",head:["편","제목","핵심 내용 한두 문장"],rows:["1부","2부","3부"],a:[["누가 지구를 뜨겁게 만들었나?","석탄·석유 같은 화석 연료를 태울 때 나오는 이산화탄소 같은 온실가스가 지구를 담요처럼 덮어 뜨겁게 만들어요."],["슬기로운 탄소 식생활","음식을 키우고 옮기고 버리는 과정에서도 탄소가 나와요. 특히 고기(소고기)와 먼 곳에서 온 음식, 버려지는 음식이 탄소를 많이 만들어요."],["대기 전력을 잡아라","전자 제품을 쓰지 않을 때도 플러그가 꽂혀 있으면 새어 나가는 전기(대기 전력)가 있고, 전기를 만들 때도 탄소가 나와요."]]},
+  {st:"mid",k:"fill",t:"핵심 개념 쓰기",s:"낱말 상자 없이 써요.",items:["이산화탄소처럼 지구를 덥게 만드는 기체를 [온실가스]라고 해요.","석탄과 석유 같은 [화석 연료]를 태우면 이산화탄소가 많이 나와요.","내보낸 탄소만큼 흡수해서 실제 배출량을 0으로 만드는 것을 [탄소 중립]이라고 해요.","쓰지 않는 전자 제품이 플러그만 꽂힌 채 쓰는 전기를 [대기 전력]이라고 해요."]},
+  {st:"post",k:"table",t:"우리 집 탄소 점검표",s:"오늘 우리 집 생활을 떠올려 탄소를 줄일 수 있는 곳을 찾아요.",head:["생활 장면","탄소가 나오는 까닭","바꿀 방법"],rows:["저녁 밥상","거실 콘센트","등하교 길"],a:[["고기를 키우고 음식을 멀리서 옮기고, 남은 음식을 버릴 때 탄소가 나와요.","제철·가까운 곳 음식 먹기, 고기 없는 날 정하기, 남기지 않기"],["TV, 셋톱박스, 충전기가 꽂혀 있어 대기 전력이 새어요.","멀티탭 스위치 끄기, 다 쓴 충전기 뽑기"],["자동차를 타면 휘발유를 태워요.","가까운 거리는 걷거나 자전거 타기, 대중교통 이용하기"]]},
+  {st:"post",k:"think",t:"탄소 중립 저울",s:"탄소 중립을 저울에 빗대어 설명해 보세요. 저울의 한쪽에는 무엇을, 다른 쪽에는 무엇을 올려야 할까요?",lines:4,a:"한쪽에는 공장·자동차·발전소·음식에서 '내보내는 탄소'를, 다른 쪽에는 숲·바다가 빨아들이거나 기술로 '없애는 탄소'를 올려요. 두 쪽이 똑같아져 수평이 되면 탄소 중립이에요. 그러려면 내보내는 쪽을 먼저 많이 줄여야 해요."},
+  {st:"post",k:"think",t:"어린이 기후 정책 제안",s:"우리 학교나 마을에서 탄소를 줄일 수 있는 제안을 하나 하고, 기대되는 효과를 써요.",lines:4,a:"제안: 한 달에 두 번 '채식 급식의 날'을 정해요. / 효과: 고기를 키우는 데 드는 탄소를 줄이고, 학생들이 탄소 식생활을 배워 집에서도 실천할 수 있어요."}
+ ],
+ self:["3부작의 흐름을 정리했나요?","탄소 중립을 내 말로 설명했나요?","실천 가능한 제안을 했나요?"],
+ board:"탄소 이야기 3부작 (약 11분)\n① 1번 먼저 쓰기\n② 영상 보면서 2~3번 (1부·2부·3부 나눠 쓰기)\n③ 영상 끝나고 4~6번\n※ 5번 저울 설명은 그림을 곁들여도 좋아요.",
+ tips:["영상 설명란의 구간: 1부 00:00 / 2부 03:42 / 3부 08:18. 편이 바뀔 때 잠시 멈추면 2번 표를 쓰기 쉽습니다.","5번은 '배출을 줄이는 것'과 '흡수를 늘리는 것' 두 방향이 모두 나오면 잘 쓴 답입니다.","6번 제안은 발표로 이어 학급 회의 안건으로 써도 좋습니다."]},
+
+{id:"rights",b:"56",t:"모든 사람, 세계인권선언",q:"인간다운 삶을 위한 최소한의 목록",topics:["인권","세계시민","계기교육"],when:"세계 인권의 날(12.10)",
+ subj:["사회: 인권의 의미와 인권 보장","도덕: 인권을 존중하는 삶","국어: 근거를 들어 의견 쓰기"],
+ clips:[["W_LezqJgc24","[모든사람] 1 - 세계인권선언 30조항","국가인권위원회 (EBS 지식채널e 방영)","4:16"],["ziQUssSilOI","[모든사람] 2 - 차별금지","국가인권위원회 (EBS 지식채널e 방영)","4:55"]],
+ goal:"세계인권선언이 만들어진 까닭과 차별 금지의 의미를 알고, 생활 속 인권 문제를 판단해 우리 반 인권 약속을 만들 수 있다.",
+ sec:[
+  {st:"pre",k:"think",t:"사람이라면 누구나",s:"사람이라면 누구나 꼭 누려야 한다고 생각하는 것 세 가지를 써요.",lines:2,a:"안전하게 살 권리, 배울 권리, 놀고 쉴 권리, 차별받지 않을 권리, 자기 생각을 말할 권리"},
+  {st:"mid",k:"fill",t:"핵심 내용 쓰기",s:"낱말 상자 없이 써요.",items:["세계인권선언은 [1948]년 12월 10일 유엔에서 채택되었어요.","세계인권선언은 모두 [30]개의 조항으로 이루어져 있어요.","세계인권선언 제1조: 모든 사람은 태어날 때부터 [자유]롭고, 존엄과 권리에서 [평등]하다.","모든 권리의 전제는 어떤 까닭으로도 [차별]받지 않는 것이에요.","매년 12월 10일은 [세계 인권의 날]이에요."]},
+  {st:"mid",k:"think",t:"왜 하필 1948년?",s:"세계인권선언은 큰 전쟁이 끝난 뒤에 만들어졌어요. 사람들은 왜 이런 약속이 필요하다고 생각했을까요?",lines:3,a:"제2차 세계 대전에서 많은 사람이 인종과 종교 때문에 죽고 차별받았어요. 다시는 그런 일이 없도록 모든 나라가 지킬 최소한의 약속을 만들었어요."},
+  {st:"post",k:"table",t:"인권 판정단",s:"다음 상황에서 지켜지지 않은 권리를 찾고, 어떻게 바꾸면 좋을지 써요.",head:["상황","지켜지지 않은 권리","이렇게 바꿔요"],rows:["피부색이 다르다고 모둠에 끼워 주지 않는다.","휠체어를 탄 친구가 계단 때문에 과학실에 못 간다.","친구 일기장을 몰래 읽고 단톡방에 퍼뜨렸다."],a:[["차별받지 않을 권리","생김새와 상관없이 함께 모둠 활동을 해요."],["교육받을 권리, 이동할 권리","경사로나 엘리베이터를 설치하고, 그동안은 1층에서 수업해요."],["사생활을 보호받을 권리","허락 없이 읽거나 퍼뜨리지 않고, 사과하고 글을 지워요."]]},
+  {st:"post",k:"think",t:"차별의 이유는 없다",s:"영상 2편은 '차별 금지'가 모든 권리의 전제라고 말해요. 왜 차별 금지가 다른 권리보다 먼저일까요?",lines:4,a:"다른 권리가 아무리 많아도 '어떤 사람은 빼고'라는 조건이 붙으면 그 사람은 아무 권리도 누리지 못해요. 그래서 성별, 인종, 장애, 종교와 상관없이 모든 사람에게 똑같이 적용된다는 약속이 먼저 있어야 해요."},
+  {st:"post",k:"promise",t:"우리 반 인권 선언문",s:"우리 반 모두가 지킬 인권 선언 세 조항을 만들어요.",n:3,a:"제1조 우리는 서로의 다름을 놀리지 않는다. / 제2조 우리는 친구의 물건과 비밀을 지켜 준다. / 제3조 우리는 누구나 말할 기회를 갖는다."}
+ ],
+ self:["세계인권선언의 배경을 알았나요?","상황 속 인권 문제를 찾았나요?","실천할 수 있는 조항을 만들었나요?"],
+ board:"세계인권선언 '모든사람' 1·2 (약 9분)\n① 1번 먼저 쓰기\n② 영상 보면서 2~3번\n③ 영상 끝나고 4~6번\n※ 6번 우리 반 인권 선언은 모둠별로 발표!",
+ tips:["12월 10일 세계 인권의 날 계기 교육으로 알맞습니다.","영상은 EBS 지식채널e에서 방영된 것을 국가인권위원회가 공개한 것입니다.","4번 상황은 실제 학급 사례가 떠오르지 않도록 '가상의 상황'임을 밝혀 주세요. 시간이 남으면 6번 조항을 모아 학급 게시판에 붙여도 좋습니다."]},
+
+{id:"chocolate",b:"56",t:"달콤한 초콜릿의 쓴 비밀",q:"내 초콜릿을 만든 아이는 초콜릿을 먹어 봤을까?",topics:["세계시민","경제","인권"],when:"세계 아동노동 반대의 날(6.12) · 밸런타인데이 · 빼빼로데이",
+ subj:["사회: 세계 여러 나라의 경제 교류와 상호 의존","사회: 지구촌 갈등과 공정한 해결","도덕: 공정한 소비와 정의"],
+ clips:[["V7SFlQHyqNw","착한 초콜릿","EBS 지식채널e","4:18"],["IlvvWs8evCg","달콤한 초콜릿의 어두운 비밀","EBS 정오뉴스","2:29"]],
+ goal:"초콜릿이 만들어지는 과정에 숨은 아동 노동 문제를 알고, 공정 무역의 의미를 바탕으로 책임 있는 소비를 판단할 수 있다.",
+ sec:[
+  {st:"pre",k:"think",t:"초콜릿의 고향",s:"초콜릿은 무엇으로, 어디에서 만들어질까요? 아는 대로 써요.",lines:2,a:"카카오 열매로 만들어요. 아프리카나 남아메리카의 더운 나라에서 자란다고 들었어요."},
+  {st:"mid",k:"order",t:"초콜릿이 내게 오기까지",s:"영상을 보며 순서대로 □ 안에 번호를 써요.",items:["큰 회사가 카카오를 싸게 사들여요.","더운 나라 농장에서 카카오 열매를 따요.","공장에서 초콜릿으로 만들어 전 세계에 팔아요.","카카오 콩을 꺼내 말려요.","가게에서 내가 초콜릿을 사 먹어요."],a:"2 → 4 → 1 → 3 → 5"},
+  {st:"mid",k:"fill",t:"핵심 내용 쓰기",s:"낱말 상자 없이 써요.",items:["카카오는 대부분 [서아프리카](코트디부아르, 가나 등)의 농장에서 자라요.","학교에 가야 할 나이의 아이들이 농장에서 일하는 것을 [아동 노동]이라고 해요.","아이들은 큰 칼로 열매를 따고 무거운 자루를 나르는 [위험한] 일을 해요.","농민에게 정당한 값을 주고 아동 노동 없이 만든 제품을 거래하는 것을 [공정 무역]이라고 해요."]},
+  {st:"post",k:"think",t:"카카오 농장 아이의 하루",s:"카카오 농장에서 일하는 열두 살 아이가 되어 오늘 하루 일기를 써요. 영상 속 장면을 넣어요.",lines:5,a:"새벽부터 칼을 들고 카카오 열매를 땄다. 손에 또 상처가 났다. 자루가 너무 무거워 허리가 아프다. 학교에 가는 친구들이 부럽다. 우리가 딴 카카오로 만든 초콜릿은 어떤 맛일까? 나는 한 번도 먹어 본 적이 없다."},
+  {st:"post",k:"scale",t:"토론: 비싸도 공정 무역 초콜릿?",s:"\"공정 무역 초콜릿이 더 비싸도 그것을 사야 한다.\" 내 생각에 ○ 하고, 근거 두 가지를 써요.",left:"반대",right:"찬성",lines:4,a:"(찬성) 내가 조금 더 내면 농민이 정당한 돈을 받고 아이들이 학교에 갈 수 있어요. 많은 사람이 사면 회사도 바뀌어요. / (반대) 용돈이 적은 어린이에게는 부담이고, 인증 제품만으로는 문제가 다 해결되지 않으니 회사와 정부가 먼저 바뀌어야 해요. → 근거가 영상과 이어지면 모두 인정"},
+  {st:"post",k:"think",t:"소비자의 힘",s:"초콜릿을 사는 우리가 아동 노동을 줄이기 위해 할 수 있는 일을 두 가지 써요.",lines:3,a:"공정 무역 인증 마크를 확인하고 사요. 초콜릿 회사에 아동 노동 없는 카카오를 쓰라고 편지나 의견을 보내요. 친구들에게 이 사실을 알려요."}
+ ],
+ self:["초콜릿의 생산 과정을 이해했나요?","근거를 들어 토론 의견을 썼나요?","소비자로서 할 일을 찾았나요?"],
+ board:"초콜릿의 비밀 (EBS 영상 2편, 약 7분)\n① 1번 먼저 쓰기\n② 영상 보면서 2~3번\n③ 영상 끝나고 4~6번\n※ 5번은 찬성·반대 모두 OK, 근거 두 가지!",
+ tips:["영상이 약 7분으로 짧아 5번 토론을 짝 토론이나 4인 모둠 토론으로 10분쯤 운영할 수 있습니다.","2번 순서는 영상 흐름에 따라 조금 달라질 수 있습니다. '농장 → 회사 → 공장 → 소비자'의 큰 흐름이 맞으면 인정해 주세요.","특정 상표를 나쁘다고 단정 짓기보다 '공급망 전체의 문제'로 바라보도록 이끌어 주세요."]},
+
+{id:"factcheck",b:"56",t:"숫자와 AI에 속지 않기",q:"그래프와 인공지능도 거짓말을 할까?",topics:["미디어 리터러시","수학","정보"],when:"언제나 · 디지털 시민교육",
+ subj:["수학: 자료를 그래프로 나타내고 해석하기","국어: 매체 자료의 신뢰성 판단하기","실과(정보): 인공지능의 특징과 바른 활용"],
+ clips:[["HT_lGA4C3Fg","가짜 뉴스에 속지 않으려면? 디지털 시대의 필수 능력 '수해력'","EBS 지식채널e (EBS 컬렉션)","4:38"],["t4FIMh_LNcg","모르면 찍는 인공지능? 생성형 AI의 거짓말과 환각","EBS 지식채널e","4:49"]],
+ goal:"숫자와 그래프, 인공지능의 답이 사실을 왜곡할 수 있음을 알고, 정보를 확인하는 방법을 스스로 적용할 수 있다.",
+ sec:[
+  {st:"pre",k:"think",t:"속은 적 있나요?",s:"인터넷이나 광고에서 본 정보가 나중에 사실이 아니었던 경험을 써요.",lines:2,a:"'1등 장난감'이라고 해서 샀는데 별로였어요. / 유튜브에서 본 신기한 사실이 가짜였어요."},
+  {st:"mid",k:"fill",t:"핵심 개념 쓰기",s:"낱말 상자 없이 써요.",items:["숫자, 통계, 그래프를 읽고 바르게 이해하는 능력을 [수해력]이라고 해요.","생성형 AI가 사실이 아닌 내용을 그럴듯하게 지어내는 것을 [환각]이라고 해요.","AI는 정답을 '아는' 것이 아니라, 다음에 올 말을 [확률]에 따라 고르는 방식으로 답을 만들어요."]},
+  {st:"post",k:"fig",t:"그래프 탐정",s:"두 그래프는 똑같은 자료(우리 반 좋아하는 간식 투표: 떡볶이 13표, 피자 12표)예요. 무엇이 다른지, 어느 쪽이 사람을 속이기 쉬운지 써요.",fig:"graph",lines:3,a:"(가)는 세로축이 11부터 시작해서 떡볶이가 피자보다 두 배쯤 많아 보여요. (나)는 0부터 시작해서 실제로 겨우 1표 차이라는 것이 보여요. (가)가 차이를 부풀려 속이기 쉬워요. 그래프를 볼 때는 축이 어디서 시작하는지 꼭 확인해야 해요."},
+  {st:"post",k:"think",t:"이 뉴스 제목, 믿어도 될까?",s:"\"○○초 지각생 100% 증가! 학교 비상\" 이 제목만 보고 판단하면 안 되는 까닭과, 더 알아봐야 할 숫자를 써요.",lines:3,a:"지각생이 1명에서 2명이 되어도 100% 증가예요. 몇 명에서 몇 명이 되었는지(실제 수), 전체 학생 수, 어떤 기간인지 확인해야 해요."},
+  {st:"post",k:"think",t:"AI에게 물어봤더니",s:"친구가 AI에게 숙제를 물어보고 그 답을 그대로 냈다가 틀렸어요. 영상 내용을 근거로 친구에게 조언해 주세요.",lines:4,a:"AI는 모르는 것도 그럴듯하게 지어내는 '환각'이 있어. AI의 답은 출발점으로만 쓰고, 교과서나 믿을 만한 누리집에서 다시 확인해야 해. 출처가 있는지도 꼭 살펴봐."},
+  {st:"post",k:"promise",t:"나의 팩트체크 3단계",s:"정보를 믿기 전에 거칠 나만의 확인 단계를 만들어요.",n:3,a:"1단계: 누가 만든 정보인지(출처) 확인하기 / 2단계: 다른 곳 두 군데에서 같은 내용을 찾기 / 3단계: 숫자는 실제 수·기준·축을 살피기"}
+ ],
+ self:["수해력과 환각의 뜻을 알았나요?","그래프의 속임수를 찾았나요?","확인 단계를 실천할 수 있나요?"],
+ board:"숫자와 AI에 속지 않기 (EBS 지식채널e 2편, 약 9분)\n① 1번 먼저 쓰기\n② 영상 보면서 2번\n③ 영상 끝나고 3~6번\n※ 3번 그래프 탐정이 오늘의 하이라이트!",
+ tips:["3번 그래프는 영상이 아니라 활동지에서 직접 만든 예시 자료입니다. 같은 자료라도 축을 바꾸면 인상이 달라진다는 점을 체험하게 합니다.","4번의 '100% 증가'는 1→2명처럼 작은 수에서 쉽게 나온다는 점을 칠판에 예시로 보여 주면 좋습니다.","AI 사용을 막는 결론보다 '확인하며 쓰는 태도'로 마무리해 주세요."]},
+
+{id:"heroes",b:"56",t:"이름 없는 영웅, 이름을 버린 영웅",q:"나라를 위해 모든 것을 건 사람들",topics:["역사","계기교육","나라 사랑"],when:"순국선열의 날(11.17) · 6·25 전쟁일(6.25) · 광복절(8.15)",
+ subj:["사회: 일제 강점기 독립운동과 광복","사회: 6·25 전쟁과 그 영향","도덕: 나라 사랑과 평화"],
+ clips:[["xGwaRN4deXk","독립 공신: 6형제 이야기","EBS 지식채널e","4:55"],["bHFk67dunPY","역사채널e - 이름 없는 어린 용사의 비밀","EBS 역사채널e","5:48"]],
+ goal:"독립운동과 6·25 전쟁에서 자신을 희생한 사람들의 삶을 살펴보고, 그들을 기억하는 방법을 제안할 수 있다.",
+ sec:[
+  {st:"pre",k:"think",t:"내가 가진 가장 소중한 것",s:"내가 가진 것 가운데 가장 소중한 것은 무엇인가요? 그것을 누군가를 위해 내놓을 수 있을까요?",lines:2,a:"가족과 함께 사는 집이요. 내놓기는 정말 어려울 것 같아요."},
+  {st:"mid",k:"table",t:"두 이야기 기록장",s:"두 영상의 내용을 비교해 정리해요.",head:["","① 6형제 이야기","② 어린 용사 이야기"],rows:["언제","누가","무엇을 했나요?","그 뒤 어떻게 되었나요?"],a:[["1910년 나라를 빼앗긴 뒤 (일제 강점기)","1950년 6·25 전쟁 때"],["이회영과 그의 형제 6형제와 가족","학교에 다니던 어린 학생들(학도병)"],["엄청난 재산을 모두 팔아 만주로 건너가 독립군을 키우는 학교(신흥무관학교)를 세웠어요.","장사리 해안에 상륙하는 작전에 나서 적의 눈을 돌려 인천 상륙 작전을 도왔어요."],["대부분 가난과 고문 속에 세상을 떠났고, 6형제 가운데 이시영만 살아서 광복을 맞았어요.","많은 학생이 목숨을 잃었고, 오랫동안 이름도 알려지지 않은 채 해안에 묻혀 있다가 유골로 발견되었어요."]]},
+  {st:"mid",k:"ox",t:"맞으면 ○, 틀리면 ×",s:"× 이면 바르게 고쳐 써요.",why:true,items:[["6형제는 나라를 되찾으려고 재산과 편안한 삶을 내놓았다.",1],["어린 용사들은 모두 직업 군인이었다.",0,"군사 훈련도 제대로 받지 못한 어린 학생들이었어요."],["어린 용사들의 이름은 처음부터 모두 기록되어 널리 알려졌다.",0,"오랫동안 이름 없이 잊혀 있었어요."]]},
+  {st:"post",k:"think",t:"두 이야기의 공통점",s:"두 이야기에 나오는 사람들의 공통점은 무엇일까요? 내 말로 정리해요.",lines:3,a:"자기 것을 지키는 것보다 나라와 다른 사람을 지키는 일을 먼저 선택했어요. 그리고 그 희생을 오랫동안 많은 사람이 알지 못했어요."},
+  {st:"post",k:"think",t:"기억하는 방법",s:"이름 없이 희생한 사람들을 우리가 기억하려면 무엇을 할 수 있을까요? 학교나 마을에서 할 수 있는 방법을 제안해요.",lines:4,a:"순국선열의 날에 학교 방송으로 이야기를 소개해요. 우리 지역 독립운동가의 이름을 조사해 게시판을 만들어요. 현충원이나 기념관에 가서 이름을 직접 읽어 봐요."},
+  {st:"post",k:"think",t:"한 사람에게 보내는 편지",s:"두 이야기 가운데 한 사람(또는 이름 없는 학도병 한 명)에게 지금의 대한민국을 소개하는 편지를 써요.",lines:5,a:"이름 없는 학도병 형에게. 형이 지키려던 나라는 지금 많은 사람이 자유롭게 공부하는 나라가 되었어요. 저는 열두 살인데, 형도 저와 몇 살 차이 안 났다는 것이 마음 아파요. 형의 이름을 찾아 기억하는 사람들이 있다는 것을 알려 드리고 싶어요."}
+ ],
+ self:["두 이야기를 비교해 정리했나요?","희생의 의미를 내 말로 썼나요?","기억하는 방법을 제안했나요?"],
+ board:"이름 없는 영웅들 (EBS 영상 2편, 약 11분)\n① 1번 먼저 쓰기\n② 영상 보면서 2~3번 (두 이야기 비교)\n③ 영상 끝나고 4~6번\n※ 6번 편지는 진심을 담아서!",
+ tips:["6형제: 이회영·이건영·이석영·이철영·이시영·이호영. 1910년 국권을 빼앗기자 재산을 처분해 만주로 망명하고 신흥무관학교(1911년 신흥강습소로 시작)를 세웠습니다.","어린 용사: 1950년 9월 장사상륙작전에 나선 학도병 이야기입니다. 인천 상륙 작전을 돕기 위한 양동 작전이었습니다.","전쟁을 영웅담으로만 다루지 말고, 어린 학생까지 전쟁에 나서야 했던 비극과 평화의 소중함으로 마무리해 주세요."]}
+];
+
+/* ───────────── 그림 자료 (SVG) ───────────── */
+const FIG={
+cell:(show)=>{const pos=[[60,40],[60,95],[60,150],[130,40],[130,95],[130,150]];
+ return `<svg viewBox="0 0 330 190" width="330" role="img" aria-label="점자 한 칸의 여섯 점 자리"><rect x="22" y="10" width="146" height="170" rx="14" fill="none" stroke="currentColor" stroke-width="2"/>${pos.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>${show?`<text x="${x}" y="${y+8}" text-anchor="middle" font-size="22" fill="#c0392b" font-family="Nanum Pen Script, cursive">${i+1}</text>`:""}`).join("")}<text x="190" y="58" font-size="14" fill="currentColor">점자 한 칸 = 점 자리 6개</text><text x="190" y="84" font-size="14" fill="currentColor">세로 3줄 × 가로 2줄</text><text x="190" y="118" font-size="13" fill="currentColor">예) 모음 'ㅏ'는</text><text x="190" y="138" font-size="13" fill="currentColor">1·2·6번 점이 볼록해요.</text></svg>`},
+cycle:(show)=>{const A=show?["증발","구름","비·눈","강·땅속"]:["","","",""];
+ const box=(x,y,n,t)=>`<g><rect x="${x}" y="${y}" width="96" height="30" rx="7" fill="#fff" stroke="currentColor" stroke-width="1.5"/><text x="${x+8}" y="${y+20}" font-size="13" fill="currentColor">${n}</text>${t?`<text x="${x+56}" y="${y+22}" text-anchor="middle" font-size="20" fill="#c0392b" font-family="Nanum Pen Script, cursive">${t}</text>`:""}</g>`;
+ return `<svg viewBox="0 0 560 250" width="560" role="img" aria-label="물의 순환 그림"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+ <circle cx="50" cy="45" r="22" fill="#ffd34d" stroke="#d9a400"/><path d="M0 215 Q 140 200 260 215 L 260 250 L 0 250 Z" fill="#9fd3e6"/><text x="70" y="240" font-size="14" fill="#1d2b26">바다</text>
+ <path d="M300 250 L 420 120 L 560 250 Z" fill="#b9d8a7" stroke="#6f9e5c"/><text x="440" y="235" font-size="14" fill="#1d2b26">산과 땅</text>
+ <ellipse cx="300" cy="55" rx="70" ry="26" fill="#e9eef2" stroke="#8fa1ad"/><ellipse cx="350" cy="45" rx="45" ry="22" fill="#e9eef2" stroke="#8fa1ad"/>
+ <path d="M150 195 C 160 120, 200 80, 228 66" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+ <path d="M410 80 C 440 95, 455 110, 448 140" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+ <path d="M380 210 C 330 225, 300 222, 265 218" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+ ${box(92,120,"①",A[0])}${box(250,90,"②",A[1])}${box(458,100,"③",A[2])}${box(300,168,"④",A[3])}</svg>`},
+graph:()=>{const bar=(ox,title,base)=>{const H=150,y0=200,sc=v=>(v-base)/(14-base)*H;const ticks=base===0?[0,7,14]:[11,12,13,14];
+ return `<g transform="translate(${ox},0)"><text x="0" y="22" font-size="15" font-weight="700" fill="currentColor">${title}</text><line x1="40" y1="${y0-H}" x2="40" y2="${y0}" stroke="currentColor"/><line x1="40" y1="${y0}" x2="230" y2="${y0}" stroke="currentColor"/>${ticks.map(t=>`<text x="32" y="${y0-sc(t)+4}" text-anchor="end" font-size="12" fill="currentColor">${t}</text><line x1="36" y1="${y0-sc(t)}" x2="40" y2="${y0-sc(t)}" stroke="currentColor"/>`).join("")}
+ <rect x="70" y="${y0-sc(13)}" width="54" height="${sc(13)}" fill="#e0663f"/><rect x="150" y="${y0-sc(12)}" width="54" height="${sc(12)}" fill="#4a55c9"/><text x="97" y="${y0+18}" text-anchor="middle" font-size="13" fill="currentColor">떡볶이</text><text x="177" y="${y0+18}" text-anchor="middle" font-size="13" fill="currentColor">피자</text><text x="97" y="${y0-sc(13)-6}" text-anchor="middle" font-size="12" fill="currentColor">13</text><text x="177" y="${y0-sc(12)-6}" text-anchor="middle" font-size="12" fill="currentColor">12</text></g>`};
+ return `<svg viewBox="0 0 540 230" width="540" role="img" aria-label="같은 자료를 세로축만 바꿔 그린 두 막대그래프">${bar(0,"(가) 떡볶이 압도적 1위!",11)}${bar(280,"(나) 좋아하는 간식 투표",0)}</svg>`}
+};
+
+/* ───────────── 도우미 ───────────── */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const thumb=v=>`thumbs/${v}.jpg`;
+const watch=v=>`https://www.youtube.com/watch?v=${v}`;
+const playAll=p=>p.clips.length>1?`https://www.youtube.com/watch_videos?video_ids=${p.clips.map(c=>c[0]).join(",")}`:watch(p.clips[0][0]);
+const secs=d=>{const [m,s]=d.split(":").map(Number);return m*60+s};
+const total=p=>p.clips.reduce((a,c)=>a+secs(c[3]),0);
+const fmt=t=>`${Math.floor(t/60)}분${t%60?` ${t%60}초`:""}`;
+const mins=p=>Math.ceil(total(p)/60);
+const byId=id=>P.find(p=>p.id===id);
+const linesH=n=>`<div class="lines">${"<i></i>".repeat(n)}</div>`;
+const ansH=(a,show)=>show&&a?`<div class="ansbox">${esc(a)}</div>`:"";
+const answersOf=items=>items.flatMap(s=>[...s.matchAll(/\[(.+?)\]/g)].map(m=>m[1]));
+function blankify(s,show){return esc(s).replace(/\[(.+?)\]/g,(m,a)=>`<span class="blank" style="min-width:${Math.max(4,a.length*1.1+1.5)}em">${show?`<span class="ans">${a}</span>`:"&nbsp;"}</span>`)}
+function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function shuffled(arr,seed){const a=arr.map((x,i)=>[x,hash(seed+i)]);a.sort((x,y)=>x[1]-y[1]);return a.map(x=>x[0])}
+
+/* ───────────── 문항 그리기 ───────────── */
+function secHTML(p,s,show){
+  switch(s.k){
+  case "think":return `${s.lines?linesH(s.lines):""}${ansH(s.a,show)}`;
+  case "draw":return `<div class="drawbox" style="--h:${s.h||240}px"></div>${s.lines?linesH(s.lines):""}${ansH(s.a,show)}`;
+  case "pick":{const opts=shuffled(s.opts,p.id+s.t);return `<div class="pick">${opts.map(o=>`<span class="${show&&o[1]?"on":""}">${esc(o[0])}</span>`).join("")}</div>${ansH(s.a,show)}`}
+  case "fill":{let bank=s.bank?[...s.bank]:null;if(bank&&s.extra&&!bank.includes(s.extra))bank.push(s.extra);
+    if(bank)bank=shuffled(bank,p.id);
+    return `${bank?`<div class="bank"><b>낱말 상자</b>${bank.map(w=>`<span>${esc(w)}</span>`).join("")}</div>`:""}<ol class="fill">${s.items.map(f=>`<li>${blankify(f,show)}</li>`).join("")}</ol>`}
+  case "ox":return `<table class="ox"><tbody>${s.items.map((o,i)=>`<tr><td>${i+1}. ${esc(o[0])}${s.why?`<span class="why">까닭·고쳐 쓰기: ${show&&o[2]?`<span class="ans">${esc(o[2])}</span>`:"<i></i>"}</span>`:""}</td><td class="mark">${show?`<span class="ans">${o[1]?"○":"×"}</span>`:`<span class="box"><i>○</i><i>×</i></span>`}</td></tr>`).join("")}</tbody></table>`;
+  case "order":return `<div class="order">${s.items.map((t,i)=>`<div><i></i><span>${esc(t)}</span></div>`).join("")}</div>${ansH(s.a,show)}`;
+  case "match":{const R=shuffled(s.right,p.id+"m");return `<div class="match">${s.left.map((l,i)=>`<div class="l">${esc(l)}</div><span></span><div class="r">${esc(R[i])}</div>`).join("")}</div>${ansH(s.ans,show)}`}
+  case "table":{
+    if(s.rows2){return `<div class="grid2"><table class="tbl"><thead><tr>${s.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${Array.from({length:s.rows2},(_,r)=>`<tr>${s.head.map((_,c)=>`<td>${show?`<span class="ans">${esc(s.a[r][c])}</span>`:""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+    const nc=s.head.length;
+    return `<div class="grid2"><table class="tbl" style="--rh:${nc>2?64:52}px"><thead><tr>${s.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${s.rows.map((r,i)=>{
+      const a=s.a&&s.a[i];const cells=Array.isArray(a)?a:[a];
+      if(s.cols3){return `<tr><td class="lab">${r?esc(r):(show&&cells[0]?`<span class="ans">${esc(cells[0])}</span>`:"")}</td>${[1,2].map(c=>`<td>${show&&cells[c]?`<span class="ans">${esc(cells[c])}</span>`:""}</td>`).join("")}</tr>`}
+      if(r===""){return `<tr>${Array.from({length:nc},(_,c)=>{const v=String(cells[0]||"").split(" / ");return `<td>${show?`<span class="ans">${esc(c===0?v[0]:(v[1]||""))}</span>`:""}</td>`}).join("")}</tr>`}
+      return `<tr><td class="lab">${esc(r)}</td>${Array.from({length:nc-1},(_,c)=>`<td>${show&&cells[c]?`<span class="ans">${esc(cells[c])}</span>`:""}</td>`).join("")}</tr>`}).join("")}</tbody></table></div>`}
+  case "scale":return `<div class="scale"><b>${esc(s.left)}</b><div class="bar">${"<i></i>".repeat(5)}</div><b>${esc(s.right)}</b></div><p class="prompt" style="font-size:14px;margin:6px 0 0">까닭</p>${linesH(s.lines||3)}${ansH(s.a,show)}`;
+  case "fig":return `<div class="fig">${FIG[s.fig](show)}</div>${s.lines?linesH(s.lines):""}${ansH(s.a,show)}`;
+  case "promise":return `<div class="promise">${["하나","둘","셋"].slice(0,s.n||3).map(x=>`<b>${x}.</b><i></i>`).join("")}</div>${ansH(s.a,show)}`;
+  }
+  return "";
+}
+
+function sheetBlocks(p,show){
+  const B=BANDS[p.b];
+  const head=`<div class="band"><div><div class="kick"><span>보결 다큐 꾸러미</span><span class="gr">${B.label}</span><span>영상 ${fmt(total(p))}</span></div><h2>${esc(p.t)}</h2><p class="q0">오늘의 질문 · ${esc(p.q)}</p></div>
+    <div class="namebox"><span>학년 반</span><span></span><span>번호</span><span></span><span>이름</span><span></span></div></div>`;
+  const vids=`<div class="vids">${p.clips.map((c,i)=>`<div class="vid"><img src="${thumb(c[0])}" alt=""><div><p><b>${p.clips.length>1?`영상 ${i+1} · `:""}${esc(c[1])}</b></p><small>${esc(c[2])} · ${c[3]} · <a href="${watch(c[0])}" target="_blank" rel="noopener">youtu.be/${c[0]}</a></small></div></div>`).join("")}<p class="goal"><b>목표</b>${esc(p.goal)}</p></div>`;
+  let last="",n=0;const body=[vids];
+  p.sec.forEach(s=>{n++;
+    const stage=s.st!==last?`<div class="stage">${ST[s.st]}</div>`:"";last=s.st;
+    body.push(`<section class="q">${stage}<h4><span class="n">${n}</span><span class="tt">${esc(s.t)}${s.s?`<small>${esc(s.s)}</small>`:""}</span></h4>${secHTML(p,s,show)}</section>`)});
+  body.push(`<div class="self"><b>스스로 평가</b>${p.self.map(x=>`<span>${esc(x)} <em>☆☆☆</em></span>`).join("")}</div>`);
+  return {head,body};
+}
+function flowOf(p){const v=mins(p),pre=p.b==="12"?4:5,post=Math.max(10,40-pre-v-3);return [["도입",`${pre}분`,"칠판 안내 · 활동지 나눠 주기 · 영상 보기 전 문항"],["영상 시청",`${v}분`,"보면서 문항 쓰기 (필요하면 잠깐 멈춤)"],["활동",`${post}분`,"영상 본 뒤 문항 스스로 쓰기"],["나눔",`3분`,"두세 명 발표 · 스스로 평가"]]}
+function teacherHTML(p){
+  const fills=p.sec.filter(s=>s.k==="fill");
+  return `<aside class="teacher" aria-label="교사용 자료">
+    <h3>교사용 · 보결 운영 안내</h3>
+    <div class="flow">${flowOf(p).map(([a,b,c])=>`<div><b>${a} ${b}</b>${c}</div>`).join("")}</div>
+    ${mins(p)>25?`<p class="note" style="margin-top:4px">영상이 ${mins(p)}분으로 긴 편이에요. 시간이 모자라면 '영상 본 뒤' 문항 가운데 마지막 문항은 과제로 돌려도 됩니다.</p>`:""}
+    <h5>칠판에 이렇게 써 주세요</h5>
+    <div class="board">${esc(p.board)}</div>
+    <h5>교과 연계 (2022 개정 교육과정 영역 요지)</h5>
+    <ul>${p.subj.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <h5>빈칸 정답</h5>
+    <ul>${fills.map(s=>`<li>${answersOf(s.items).map((a,i)=>`${i+1}) ${esc(a)}`).join(" · ")}${s.extra?` <span style="color:var(--muted)">(함정 낱말: ${esc(s.extra)})</span>`:""}</li>`).join("")||"<li>없음</li>"}</ul>
+    <h5>지도 유의점</h5>
+    <ul>${p.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <p class="note">예시 답안은 영상 제목·설명과 공개된 프로그램 정보를 바탕으로 만들었습니다. 서술형은 영상 내용을 근거로 쓰면 모두 정답으로 인정해 주세요. 가능하면 수업 전에 영상을 빠르게 한 번 훑어보세요.</p>
+  </aside>`;
+}
+
+/* ───────────── 상태와 화면 ───────────── */
+const state={band:"all",topic:"",id:P[0].id,teacher:false};
+function fromHash(){const m=(location.hash||"").match(/^#(t-)?([a-z]+)$/);if(m&&byId(m[2])){state.id=m[2];state.teacher=!!m[1]}}
+const visible=()=>P.filter(p=>(state.band==="all"||p.b===state.band)&&(!state.topic||p.topics.includes(state.topic)));
+function renderTop(){
+  const counts={all:P.length};Object.keys(BANDS).forEach(b=>counts[b]=P.filter(p=>p.b===b).length);
+  document.getElementById("stats").innerHTML=`<span class="stat"><b>${P.length}</b>꾸러미</span><span class="stat"><b>${P.reduce((a,p)=>a+p.clips.length,0)}</b>공식 영상</span><span class="stat"><b>${new Set(P.flatMap(p=>p.topics)).size}</b>주제</span>`;
+  document.getElementById("tabs").innerHTML=`<button class="tab all" data-b="all" aria-pressed="${state.band==="all"}">전체 ${counts.all}</button>`+Object.entries(BANDS).map(([b,v])=>`<button class="tab ${v.cls}" data-b="${b}" aria-pressed="${state.band===b}"><span class="dot"></span>${v.label} ${counts[b]}</button>`).join("");
+  document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{state.band=t.dataset.b;state.topic="";renderTop();renderList()});
+  const tps=[...new Set(P.filter(p=>state.band==="all"||p.b===state.band).flatMap(p=>p.topics))];
+  document.getElementById("chips").innerHTML=`<button class="chip" data-t="" aria-pressed="${!state.topic}">모든 주제</button>`+tps.map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="${state.topic===t}">${esc(t)}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{state.topic=c.dataset.t;renderTop();renderList()});
+}
+function renderList(){
+  const L=visible();
+  document.getElementById("list").innerHTML=`<p class="count">${L.length}개 꾸러미</p>`+L.map(p=>{const B=BANDS[p.b];return `<button class="item ${B.cls}" data-id="${p.id}" aria-pressed="${p.id===state.id}">
+    <span class="thumbs" data-n="${Math.min(3,p.clips.length)}">${p.clips.slice(0,3).map(c=>`<img src="${thumb(c[0])}" alt="" loading="lazy">`).join("")}<span class="dur">${p.clips.length>1?p.clips.length+"편 · ":""}${fmt(total(p))}</span></span>
+    <span class="info"><h3>${esc(p.t)}</h3><span class="meta"><b>${B.label}</b> · ${esc([...new Set(p.clips.map(c=>c[2].split(" (")[0].replace(" - 사이언스","")))].join(", "))}</span>
+    <span class="tags"><span class="tag when">${esc(p.when)}</span>${p.topics.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</span></span></button>`}).join("");
+  document.querySelectorAll(".item").forEach(it=>it.onclick=()=>{state.id=it.dataset.id;renderList();renderSheet();
+    if(window.matchMedia("(max-width:1000px)").matches)document.getElementById("side").scrollIntoView({behavior:"smooth",block:"start"})});
+}
+let DL=null,dlChecked=false;
+function renderSheet(){
+  const p=byId(state.id),B=BANDS[p.b],show=state.teacher;
+  const {head,body}=sheetBlocks(p,show);
+  const inClaude=!!(window.claude&&window.claude.use);
+  const pdfUI=inClaude&&dlChecked&&!DL?`<span class="toast" style="display:block">PDF 저장은 claude.ai에서 이 페이지를 열면 쓸 수 있어요.</span>`
+   :`<button class="btn primary" id="pdf1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>${show?"교사용 PDF":"학생용 PDF"}</button>${inClaude?"":`<button class="btn" id="prn">인쇄</button>`}`;
+  document.getElementById("side").innerHTML=`
+  <div class="toolbar">${pdfUI}
+    <a class="btn" href="${playAll(p)}" target="_blank" rel="noopener">▶ ${p.clips.length>1?`${p.clips.length}편 이어보기`:"영상 보기"}</a>
+    <span class="tb-spacer"></span>
+    <div class="seg" role="group" aria-label="보기"><button id="vStu" aria-pressed="${!show}">학생용</button><button id="vTea" aria-pressed="${show}">교사용(정답)</button></div>
+    <span class="toast" id="toast" role="status"></span></div>
+  <article class="sheet ${B.cls}">${head}<div class="inner">${body.join("")}</div></article>
+  ${show?teacherHTML(p):""}`;
+  document.getElementById("vStu").onclick=()=>{state.teacher=false;renderSheet()};
+  document.getElementById("vTea").onclick=()=>{state.teacher=true;renderSheet()};
+  const b=document.getElementById("pdf1");if(b)b.onclick=()=>savePDF(p);
+  const pr=document.getElementById("prn");if(pr)pr.onclick=()=>window.print();
+}
+function toast(msg,kind){const el=document.getElementById("toast");if(!el)return;el.textContent=msg;el.className="toast "+(kind||"")}
+
+/* ───────────── PDF ───────────── */
+const LIBS=["https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js","https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"];
+function loadScript(src){return new Promise((ok,no)=>{if(src.includes("html2canvas")&&window.html2canvas||src.includes("jspdf")&&window.jspdf)return ok();const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>no(new Error("load"));document.head.appendChild(s)})}
+function buildPages(root,p,show){
+  const {head,body}=sheetBlocks(p,show);const B=BANDS[p.b];const pages=[];const FOOT=70;
+  const newPage=first=>{const pg=document.createElement("div");pg.className="pdf-page";
+    pg.innerHTML=`<article class="sheet ${B.cls}">${first?head:""}<div class="${first?"inner":"cont"}"></div></article><div class="pdf-foot"><span>보결 다큐 꾸러미 · ${esc(p.t)} · ${B.label}${show?" · 교사용":""}</span><span class="pn"></span></div>`;
+    root.appendChild(pg);pages.push(pg);return pg};
+  const fits=pg=>pg.querySelector(".sheet").scrollHeight<=1123-FOOT;
+  let pg=newPage(true);
+  body.forEach(html=>{const box=pg.querySelector(".inner,.cont");const tmp=document.createElement("div");tmp.innerHTML=html;const el=tmp.firstElementChild;box.appendChild(el);
+    if(!fits(pg)&&box.children.length>1){el.remove();pg=newPage(false);pg.querySelector(".cont").appendChild(el)}});
+  if(show){const tp=document.createElement("div");tp.className="pdf-page";tp.innerHTML=`${teacherHTML(p)}<div class="pdf-foot"><span>보결 다큐 꾸러미 · ${esc(p.t)} · 교사용 안내</span><span class="pn"></span></div>`;tp.querySelector(".teacher").classList.add(B.cls);root.appendChild(tp);pages.push(tp)}
+  return pages;
+}
+async function savePDF(p){
+  const btn=document.getElementById("pdf1");if(btn)btn.disabled=true;
+  const ov=document.createElement("div");ov.className="busy";ov.innerHTML=`<div><b>PDF를 만들고 있어요</b><br><span id="bmsg">준비 중…</span><progress id="bprog" max="1" value="0"></progress></div>`;document.body.appendChild(ov);
+  const root=document.createElement("div");root.className="pdf-root";document.body.appendChild(root);
+  try{
+    await loadScript(LIBS[0]);await loadScript(LIBS[1]);try{await document.fonts.ready}catch(e){}
+    const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:"mm",format:"a4"});
+    const all=buildPages(root,p,state.teacher);
+    await Promise.all([...root.querySelectorAll("img")].map(im=>im.complete?0:new Promise(r=>{im.onload=im.onerror=r})));
+    all.forEach((pg,i)=>pg.querySelector(".pn").textContent=`${i+1} / ${all.length}`);
+    for(let i=0;i<all.length;i++){
+      document.getElementById("bmsg").textContent=`${i+1} / ${all.length}쪽 그리는 중`;document.getElementById("bprog").value=i/all.length;
+      const cv=await window.html2canvas(all[i],{scale:2,backgroundColor:"#ffffff",useCORS:true,logging:false,windowWidth:794});
+      if(i)pdf.addPage();pdf.addImage(cv.toDataURL("image/jpeg",0.9),"JPEG",0,0,210,297)}
+    const blob=pdf.output("blob");
+    const name=`보결 ${BANDS[p.b].label} ${p.t}${state.teacher?" (교사용)":""}.pdf`.replace(/[\\/:*?"<>|!,]/g,"").replace(/\s+/g," ");
+    ov.remove();
+    if(!DL){const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();toast(`내려받았어요: ${name}`,"ok");setTimeout(()=>URL.revokeObjectURL(url),60000);return}
+    try{await DL.save({filename:name,data:blob});toast(`저장했어요: ${name}`,"ok")}
+    catch(e){const c=e&&e.code;toast(c==="declined"?"저장을 취소했어요.":c==="rate_limited"?"이미 저장 창이 열려 있어요. 잠시 뒤 다시 눌러 주세요.":"이 화면에서는 PDF를 저장할 수 없어요. claude.ai에서 열어 주세요.","err")}
+  }catch(e){toast("PDF를 만들지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.","err")}
+  finally{ov.remove();root.remove();const b=document.getElementById("pdf1");if(b)b.disabled=false}
+}
+(async()=>{try{DL=window.claude&&window.claude.use?await window.claude.use("downloads"):null}catch(e){DL=null}dlChecked=true;renderSheet()})();
+
+fromHash();
+window.addEventListener("hashchange",()=>{fromHash();renderList();renderSheet()});
+renderTop();renderList();renderSheet();
+</script>
+
+</body></html>
