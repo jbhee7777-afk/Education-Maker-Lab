@@ -3,6 +3,8 @@
 > **함께 있는 자료:** [교실 말판놀이](classroom-board-game/) · 학년·단원을 고르면 인쇄용 말판과 교사용 정답지를 만들어 주는 도구 (https://jbhee7777-afk.github.io/Education-Maker-Lab/classroom-board-game/)
 >
 > [보결 다큐 꾸러미](bogyeol-docu-kit/) · EBS·KBS 공식 다큐 영상 25편 + 학년별 활동지와 교사용 답안 (https://jbhee7777-afk.github.io/Education-Maker-Lab/bogyeol-docu-kit/)
+>
+> [계기교육 꾸러미](gyegi-kit/) · 열두 달 계기교육 수업 139가지의 PPT, 활동지, 만들기 도안 (https://jbhee7777-afk.github.io/Education-Maker-Lab/gyegi-kit/)
 
 
 초등 저·중·고학년용 크리스마스 수업 자료 모음입니다. `index.html`을 브라우저로 열면 학년군과 종류별로 자료를 고를 수 있습니다.
